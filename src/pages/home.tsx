@@ -172,10 +172,6 @@ export const Home = () => {
             </div>
 
             <Field>
-              <div className="flex items-center justify-between gap-2">
-                <FieldLabel>Leg a</FieldLabel>
-                <SliderValue />
-              </div>
               <Slider
                 value={a}
                 min={MIN}
@@ -184,6 +180,10 @@ export const Home = () => {
                 format={(value: number) => formatLength(value)}
                 onValueChange={(value) => setLeg("a", value as number)}
               >
+                <div className="flex items-center justify-between gap-2">
+                  <FieldLabel>Leg a</FieldLabel>
+                  <SliderValue />
+                </div>
                 <SliderControl>
                   <SliderTrack>
                     <SliderIndicator />
@@ -194,10 +194,6 @@ export const Home = () => {
             </Field>
 
             <Field>
-              <div className="flex items-center justify-between gap-2">
-                <FieldLabel>Leg b</FieldLabel>
-                <SliderValue />
-              </div>
               <Slider
                 value={b}
                 min={MIN}
@@ -206,6 +202,10 @@ export const Home = () => {
                 format={(value: number) => formatLength(value)}
                 onValueChange={(value) => setLeg("b", value as number)}
               >
+                <div className="flex items-center justify-between gap-2">
+                  <FieldLabel>Leg b</FieldLabel>
+                  <SliderValue />
+                </div>
                 <SliderControl>
                   <SliderTrack>
                     <SliderIndicator />
