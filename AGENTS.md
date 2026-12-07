@@ -40,6 +40,18 @@ Keep that look and build new screens from the same pieces instead of inventing n
   End with `<DialogClose aria-label="Close">` holding an `XIcon`; it sits in the top-right corner.
 - Icons come from `lucide-react`. They are drawn thinner and square to match Carbon.
 
+## Storybook
+
+`npm run build` also builds a Storybook of the project's components into `dist/storybook`, so every push publishes it at `/<repo-name>/storybook/`.
+People open it to see each piece of the app on its own, so keep it complete.
+
+- Give every component in `src/components` a `<name>.stories.tsx` file next to it, like `card.stories.tsx`.
+- Set `title: "Components/<Name>"` and `tags: ["autodocs"]`.
+- Describe the component in `parameters.docs.description.component` with one or two plain sentences that someone who doesn't code understands.
+- Add one story for each state worth seeing, with realistic content.
+- Wrap a component that uses routing in `MemoryRouter`, as `layout.stories.tsx` does.
+- Delete the stories of a component you delete.
+
 ## Rules
 
 - Routing is hash-based (`HashRouter`), because GitHub Pages can't serve other paths.
@@ -49,6 +61,7 @@ Keep that look and build new screens from the same pieces instead of inventing n
   Replace the example home page with the real app.
 - Use `light-dark(<light>, <dark>)` for any new color, so both light and dark mode keep working.
 - Add packages with `npm install <package>`, so `package-lock.json` stays in sync.
+- Keep the two TypeScript entries in `package.json`: `@typescript/native` is TypeScript 7 and runs `tsc`, and `typescript` is TypeScript 6, which Storybook needs to read component props.
 - There is no backend.
   Anything people save lives in their own browser, and public APIs that allow browser requests are fine.
 
