@@ -1,8 +1,10 @@
-# Cafe Project
+# Pythagorean Theorem Visualizer
 
-A starting point for web apps made by Manhattan Cafe: Vite, React, TypeScript, Tailwind CSS v4 and UI SDK, styled after the Carbon Design System and deployed to GitHub Pages on every push to main.
+An interactive right triangle that shows how the squares on the legs add up to the square on the hypotenuse. Move the sliders or drag the triangle's points, then compare a², b² and c² in the working panel.
 
 ```sh
 npm install
 npm run dev
 ```
+
+Build with `npm run build`. The site is a Vite, React and TypeScript app with Tailwind CSS and UI SDK components.
