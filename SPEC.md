@@ -106,7 +106,11 @@ Working cards reserve space for status messages that change with the values, so 
 
 ## Navigation
 
-The header keeps the app name and a horizontal nav on desktop. The nav scrolls when the link list is wider than the screen. Below the medium breakpoint the horizontal nav is replaced by a hamburger button. The button opens a panel that lists the gallery, every curriculum lesson and every original formula page. The panel scrolls if it is taller than the screen, closes when a link is followed, and closes on Escape with focus returned to the hamburger button.
+The header keeps the app name, the Gallery link and as many topic links as fit on one line at desktop widths. The topic links are every curriculum lesson followed by every original formula page. The app name and Gallery link never go into the overflow menu. The visible link count is measured again whenever the nav changes width, including at 1024, 1280, 1440, 1920 and 2560 pixels, and after the fonts load. The desktop nav does not wrap and does not scroll horizontally.
+
+When topic links do not fit, a single More menu button sits at the end of the nav and opens a dropdown with the remaining links in the same order. The button reports aria-haspopup and aria-expanded. Enter or Space opens the menu, Escape closes it and returns focus to the button, and the arrow keys, Tab and Shift+Tab move through the items. The dropdown renders in the top layer, so no parent with hidden overflow can clip it, and it scrolls when it is taller than the viewport.
+
+Below the medium breakpoint the horizontal nav is replaced by a hamburger button. The button opens a panel that lists the gallery, every curriculum lesson and every original formula page. The panel scrolls if it is taller than the screen, closes when a link is followed, and closes on Escape with focus returned to the hamburger button.
 
 ## Defaults chosen by Cafe
 
@@ -116,6 +120,7 @@ The header keeps the app name and a horizontal nav on desktop. The nav scrolls w
 - Lesson placement: each lesson appears under one primary level section, while its tags list every level it applies to.
 - Filter behaviour: one active strand at a time, clicking the active chip clears it, and the original formula section is hidden while a strand is active.
 - Original six formula pages: kept in a separate section below the curriculum gallery.
+- Desktop nav overflow: keep the app name and Gallery, fill the rest of the line with topic links, and move every link that does not fit into one More dropdown menu. No wrapping and no horizontal nav scroll.
 - Mobile nav: hamburger menu below the medium breakpoint.
 - Plot component: shared `Plot` SVG with an adaptive grid step and fixed viewBox.
 - Reduced motion: hover transitions are cut to near zero and the card arrow does not move when the reader asks for reduced motion.
