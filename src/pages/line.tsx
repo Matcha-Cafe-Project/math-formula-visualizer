@@ -59,7 +59,7 @@ export const Line = () => {
                 {signed(intercept)}
               </p>
               <p className="break-words">
-                point-slope: y - {formatNumber(pointY, 1)} ={" "}
+                point-slope: y - {formatNumber(pointY, 2)} ={" "}
                 {formatNumber(slope, 1)}(x - 1.0)
               </p>
               <p className="break-words">

@@ -1,6 +1,6 @@
-# Formula gallery
+# Math formula gallery
 
-Six interactive math formulas: Pythagorean theorem, quadratic formula, circle area, distance formula, sine and cosine, and straight line equation. The home page is a gallery of cards. Each card opens a page with sliders, number fields, a drawing and a live working panel.
+Interactive maths visualisers for grades 10 to 12 and university years 1 and 2. The home page groups lessons by level and has topic chips for algebra, functions, trigonometry, geometry, calculus, statistics and matrices. Each card opens a page with sliders, number fields, a live drawing and a working panel. Six original formula pages remain in a section below the curriculum gallery.
 
 ```sh
 npm install

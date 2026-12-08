@@ -14,7 +14,7 @@ export const GalleryCard = ({ id }: { id: FormulaId }) => {
       className="group block h-full text-foreground no-underline hover:text-foreground hover:no-underline"
       aria-label={`Open ${formula.name}`}
     >
-      <Card className="flex h-full flex-col gap-3 transition-colors group-hover:bg-layer-hover group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[var(--ui-ring)]">
+      <Card className="flex h-full flex-col gap-3 transition-colors motion-reduce:transition-none group-hover:bg-layer-hover group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[var(--ui-ring)]">
         <div className="aspect-[16/10] w-full bg-background p-2">
           <FormulaPreview id={id} />
         </div>
@@ -27,7 +27,7 @@ export const GalleryCard = ({ id }: { id: FormulaId }) => {
           </div>
           <ArrowRightIcon
             aria-hidden="true"
-            className="mt-1 size-5 shrink-0 text-link transition-transform group-hover:translate-x-1"
+            className="mt-1 size-5 shrink-0 text-link transition-transform motion-reduce:transform-none group-hover:translate-x-1"
           />
         </div>
       </Card>

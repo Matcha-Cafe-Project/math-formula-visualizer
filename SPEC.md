@@ -1,10 +1,128 @@
-# Formula gallery
+# Math formula gallery
 
-A gallery of six math formulas. The front page is a grid of formula cards. Each card links to a page where that formula is interactive, with controls and a live working panel.
+A gallery of interactive maths visualisers. The home page groups lessons by level, and topic chips filter them by strand. Each card opens a page with sliders, number fields, a live drawing and a working panel. Six original formula pages stay in a separate section under the gallery.
 
-## Gallery
+The site uses hash routing, so GitHub Pages can serve every page without server rewrites.
 
-The gallery is the home page. It shows the six formulas in this order:
+## Levels
+
+| Id | Label | Intro |
+| --- | --- | --- |
+| grade-10 | Grade 10 | Linear algebra, measurement and the geometry that later work builds on. |
+| grade-11 | Grade 11 | Quadratics, functions, coordinate geometry, trigonometry and first statistics. |
+| grade-12 | Grade 12 | Calculus, advanced trigonometry, inverse functions and probability models. |
+| uni-1 | University year 1 | Limits, derivatives, vectors, matrices and the normal distribution. |
+| uni-2 | University year 2 | Definite integration, matrix transformations and multivariable ideas. |
+
+## Topic strands
+
+The filter row shows one chip per strand plus a show all chip. Clicking a strand chip filters the cards to that strand across every level. Clicking the active chip again clears the filter. Show all also clears it. Only one strand is active at a time.
+
+| Id | Label |
+| --- | --- |
+| algebra | Algebra |
+| functions | Functions |
+| trigonometry | Trigonometry |
+| geometry | Geometry |
+| calculus | Calculus |
+| statistics | Statistics and probability |
+| matrices | Matrices and vectors |
+
+## Gallery cards
+
+Each card shows a static SVG preview, the title, a one line description, a tag for the strand and one tag for each level the lesson covers. The whole card is a link to the lesson page. Cards use the existing three, two, one column grid at desktop, tablet and phone widths.
+
+The six original formulas appear in an "Original formula gallery" section below the curriculum sections. They keep their current cards and pages.
+
+## Lesson distribution
+
+| Lesson | Level section | Strand | Levels tagged |
+| --- | --- | --- | --- |
+| Rearranging and solving linear equations | Grade 10 | Algebra | Grade 10 |
+| Volume and surface area of solids | Grade 10 | Geometry | Grade 10 |
+| Arc length and sector area | Grade 10 | Geometry | Grade 10, Grade 11 |
+| Factoring and expanding quadratics | Grade 11 | Algebra | Grade 10, Grade 11 |
+| Simultaneous equations | Grade 11 | Algebra | Grade 11 |
+| Function transformations | Grade 11 | Functions | Grade 11 |
+| Mean, median and standard deviation | Grade 11 | Statistics and probability | Grade 11, Grade 12 |
+| Unit circle and radians | Grade 11 | Trigonometry | Grade 11, Grade 12 |
+| Inverse functions | Grade 12 | Functions | Grade 11, Grade 12 |
+| Sine and cosine rules | Grade 12 | Trigonometry | Grade 12 |
+| Trig identities | Grade 12 | Trigonometry | Grade 12 |
+| Limits and continuity | Grade 12 | Calculus | Grade 12, University year 1 |
+| Derivative at a point and tangent line | Grade 12 | Calculus | Grade 12, University year 1 |
+| Vectors in 2D and 3D | University year 1 | Matrices and vectors | University year 1 |
+| Dot and cross product | University year 1 | Matrices and vectors | University year 1 |
+| Normal distribution and z-scores | University year 1 | Statistics and probability | University year 1 |
+| Definite integral and area under a curve | University year 2 | Calculus | University year 1, University year 2 |
+| Matrix multiplication and transformations | University year 2 | Matrices and vectors | University year 1, University year 2 |
+
+## Shared lesson page
+
+Every curriculum lesson uses one template. It shows the level and strand tags, an `<h1>` title, a one paragraph intro, and a two column layout on desktop. The left column holds the plot card or cards. The right column holds the working card, the controls card and a short "What it means" card.
+
+The plot style matches the original pages: dark background, gray grid lines, blue curves, green support lines and purple accent points. Plots scale to their box through the shared `Plot` component.
+
+Every control has a slider and a number field with the same range and step. Inputs show 1 decimal place unless the step is 1, then they show 0. Results show 2 decimals unless noted. Number cells use `tabular-nums`.
+
+Working cards reserve space for status messages that change with the values, so the card height stays the same while a slider moves.
+
+## Lesson controls
+
+| Lesson | Controls | Range | Step | Input decimals | Result decimals |
+| --- | --- | --- | --- | --- | --- |
+| Linear equations | coefficient a | 0.1 to 5.0 | 0.1 | 1 | 2 |
+| Linear equations | constant b | -20.0 to 20.0 | 0.1 | 1 | 2 |
+| Linear equations | right side c | -20.0 to 20.0 | 0.1 | 1 | 2 |
+| Volume and surface area | length, width, height | 1.0 to 10.0 | 0.1 | 1 | 2 |
+| Arc length and sector area | radius r | 1.0 to 10.0 | 0.1 | 1 | 2 |
+| Arc length and sector area | angle theta | 1 to 360 degrees | 1 | 0 | 2 |
+| Quadratic factoring | roots p and q | -6.0 to 6.0 | 0.1 | 1 | 1 for roots and coefficients, 2 for vertex |
+| Simultaneous equations | slopes m1, m2 | -5.0 to 5.0 | 0.1 | 1 | 2 |
+| Simultaneous equations | intercepts b1, b2 | -10.0 to 10.0 | 0.1 | 1 | 2 |
+| Function transformations | stretch a | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| Function transformations | horizontal shift h | -6.0 to 6.0 | 0.1 | 1 | 2 |
+| Function transformations | vertical shift k | -8.0 to 8.0 | 0.1 | 1 | 2 |
+| Mean, median, deviation | five values | 0.0 to 20.0 | 0.1 | 1 | 2 |
+| Unit circle and radians | angle theta | -360 to 360 degrees | 1 | 0 | 2, radians 3 |
+| Inverse functions | scale a | 0.2 to 3.0 | 0.1 | 1 | 2 |
+| Sine and cosine rules | sides a and b | 1.0 to 10.0 | 0.1 | 1 | 2 |
+| Sine and cosine rules | included angle C | 10 to 170 degrees | 1 | 0 | 1 for angles, 2 for lengths |
+| Trig identities | angle theta | -360 to 360 degrees | 1 | 0 | 2 |
+| Limits and continuity | parameter a | -5.0 to 5.0 | 0.1 | 1 | 2 |
+| Limits and continuity | approach x | -6.0 to 6.0 | 0.1 | 1 | 2 |
+| Derivative and tangent | coefficient a | -3.0 to 3.0 | 0.1 | 1 | 2 |
+| Derivative and tangent | constant b | -10.0 to 10.0 | 0.1 | 1 | 2 |
+| Derivative and tangent | point x0 | -5.0 to 5.0 | 0.1 | 1 | 2 |
+| Definite integral | quadratic a | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| Definite integral | constant b | -5.0 to 5.0 | 0.1 | 1 | 2 |
+| Definite integral | bounds lo and hi | -5.0 to 5.0 | 0.1 | 1 | 2 |
+| Vectors in 2D and 3D | components x, y, z | -10.0 to 10.0 | 0.1 | 1 | 2 |
+| Dot and cross product | vector components a1, a2, b1, b2 | -10.0 to 10.0 | 0.1 | 1 | 2 |
+| Normal distribution | mean mu | -10.0 to 10.0 | 0.1 | 1 | 2 |
+| Normal distribution | standard deviation sigma | 0.5 to 5.0 | 0.1 | 1 | 2 |
+| Normal distribution | value x | -15.0 to 15.0 | 0.1 | 1 | 2 |
+| Matrix transformations | entries a, b, c, d | -2.0 to 2.0 | 0.1 | 1 | 2 |
+
+## Navigation
+
+The header keeps the app name and a horizontal nav on desktop. The nav scrolls when the link list is wider than the screen. Below the medium breakpoint the horizontal nav is replaced by a hamburger button. The button opens a panel that lists the gallery, every curriculum lesson and every original formula page. The panel scrolls if it is taller than the screen, closes when a link is followed, and closes on Escape with focus returned to the hamburger button.
+
+## Defaults chosen by Cafe
+
+- Grade system: grades 10, 11 and 12 plus university year 1 and year 2, replacing NCEA level names.
+- Topic strands: algebra, functions, trigonometry, geometry, calculus, statistics and probability, matrices and vectors.
+- Lesson count: 18 curriculum lessons, with at least two per strand.
+- Lesson placement: each lesson appears under one primary level section, while its tags list every level it applies to.
+- Filter behaviour: one active strand at a time, clicking the active chip clears it, and the original formula section is hidden while a strand is active.
+- Original six formula pages: kept in a separate section below the curriculum gallery.
+- Mobile nav: hamburger menu below the medium breakpoint.
+- Plot component: shared `Plot` SVG with an adaptive grid step and fixed viewBox.
+- Reduced motion: hover transitions are cut to near zero and the card arrow does not move when the reader asks for reduced motion.
+
+## Original formula pages
+
+The six original pages keep their behaviour. See the page source and the original build notes for their full ranges. The straight line point-slope working shows the point value with 2 decimals, matching the other result values:
 
 1. Pythagorean theorem
 2. Quadratic formula
@@ -13,79 +131,6 @@ The gallery is the home page. It shows the six formulas in this order:
 5. Sine and cosine
 6. Straight line equation
 
-The grid has three columns on desktop, two on tablet and one on phone. Each card shows the formula name, a short description and a static SVG preview of its visualizer. The whole card is a link to the formula page. The header nav links back to the gallery and to every formula.
-
-All pages use hash routing, so the static GitHub Pages host can serve them.
-
-## Shared controls
-
-Every interactive page uses the same slider and number field. Both have the same minimum, maximum and step. A change in either updates the other. Inputs show 1 decimal place unless the step is a whole number. Every result shows 2 decimal places with grouping.
-
-## Pythagorean theorem
-
-The existing visualizer keeps its behavior. Leg a and leg b run from 0.1 to 100.0 in steps of 0.1. The slider, number field and dragged corner all use that range. Computed values a², b², c² and c show 2 decimals.
-
-Presets: 0.3-0.4-0.5, 3-4-5, 5-12-13, 6-8-10, 8-15-17 and 60-80-100. A preset animates both legs over 560 ms.
-
-The triangle diagram keeps the legend inside its SVG. The legend and its bottom padding reserve enough vertical room for the two lines of a², b² and c² text at every viewport size, so the row is not clipped on desktop.
-
-## Quadratic formula
-
-| Value | Range | Step | Input decimals | Result decimals |
-| --- | --- | --- | --- | --- |
-| a | 0.1 to 5.0 | 0.1 | 1 | 2 |
-| b | -20.0 to 20.0 | 0.1 | 1 | 2 |
-| c | -20.0 to 20.0 | 0.1 | 1 | 2 |
-
-The page plots the parabola over x = -10 to 10. The y axis rescales to fit the curve. It shows the discriminant b² - 4ac, the roots and the vertex. The working panel shows the quadratic formula steps. A positive discriminant gives two roots, zero gives one double root, and a negative discriminant shows no real roots plus the complex roots.
-
-## Circle area
-
-| Value | Range | Step | Input decimals | Result decimals |
-| --- | --- | --- | --- | --- |
-| Radius r | 0.1 to 50.0 | 0.1 | 1 | 2 |
-
-The circle is drawn to scale against a fixed grid with radius lines. The working panel shows area πr² and circumference 2πr with the substituted values.
-
-## Distance formula
-
-| Value | Range | Step | Input decimals | Result decimals |
-| --- | --- | --- | --- | --- |
-| Point 1 x and y | -10.0 to 10.0 | 0.1 | 1 | 2 |
-| Point 2 x and y | -10.0 to 10.0 | 0.1 | 1 | 2 |
-
-Both points are draggable on a fixed coordinate grid, and each coordinate also has a slider and number field for keyboard and typed input. The drawing shows the line, the delta x and delta y legs as a right triangle, and the midpoint. The working panel shows delta x, delta y, distance and midpoint with the formula.
-
-## Sine and cosine
-
-| Value | Range | Step | Input decimals | Result decimals |
-| --- | --- | --- | --- | --- |
-| Amplitude A | 0.1 to 5.0 | 0.1 | 1 | 2 |
-| Frequency f | 0.1 to 5.0 | 0.1 | 1 | 2 |
-| Phase | -180 to 180 degrees | 1 | 0 | 2 |
-
-The plot draws sine and cosine from -360 to 360 degrees. The unit circle shows the phase angle with a ray and dot. The working panel shows the period 360 / f, the sine and cosine at the phase angle, and both equations with the inserted values.
-
-## Straight line equation
-
-| Value | Range | Step | Input decimals | Result decimals |
-| --- | --- | --- | --- | --- |
-| Slope m | -5.0 to 5.0 | 0.1 | 1 | 2 |
-| Intercept b | -10.0 to 10.0 | 0.1 | 1 | 2 |
-
-The page plots the line on a fixed grid with a rise over run triangle that runs 1 unit across wherever it fits inside the grid. The working panel shows the slope-intercept form y = mx + b and the point-slope form using the point at x = 1.
-
 ## Storybook
 
-Every component in `src/components` has a story. The gallery card story includes all six formulas. Each new visualizer has stories for its normal state and its edge cases.
-
-## Defaults chosen by Cafe
-
-- Gallery order: the order listed above.
-- Quadratic a: positive only, from 0.1 to 5.0, so the plotted parabola always has a finite vertex and remains easy to read.
-- Quadratic plot window: x = -10 to 10 with a y axis that rescales.
-- Circle drawing: fixed 110-unit box, so the circle size changes with the radius.
-- Distance grid: -10 to 10 on both axes.
-- Trig plot: -360 to 360 degrees with frequency measured in turns per 360 degrees.
-- Line fixed point: x = 1 for the point-slope form. The rise over run triangle moves to a place where it stays inside the grid.
-- Input decimal places: 0 for the integer phase range, 1 for every other input.
+Every component in `src/components` has a story. New components `LessonCard`, `LessonPage`, `LessonPreview`, `Plot`, `StrandFilter` and `Tag` have stories with realistic content. Components that use routing are wrapped in `MemoryRouter`. `npm run build` builds the Storybook into `dist/storybook`.
