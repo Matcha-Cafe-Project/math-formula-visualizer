@@ -15,7 +15,7 @@ import type { Preset } from "../lib/presets.ts";
 
 type Legs = { a: number; b: number };
 
-export const Home = () => {
+export const Pythagoras = () => {
   const [legs, setLegs] = useState<Legs>({ a: 3, b: 4 });
   const legsRef = useRef(legs);
   const frame = useRef<number | null>(null);
@@ -73,7 +73,7 @@ export const Home = () => {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex max-w-2xl flex-col gap-3">
-        <h1>Pythagorean theorem visualizer</h1>
+        <h1>Pythagorean theorem</h1>
         <p className="text-base leading-6 text-muted-foreground">
           Move the legs of the right triangle and watch the areas of the three
           squares add up. Both legs run from 0.1 to 100 in steps of 0.1.

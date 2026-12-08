@@ -79,9 +79,9 @@ export const TriangleDiagram = ({
   const sidePadPx = fontPx * 0.3;
   const topPadPx = fontPx * 0.4;
   const gapPx = fontPx * 0.6;
-  const lineHeightPx = fontPx * 1.25;
-  const legendBlockPx = lineHeightPx * 2 + fontPx * 0.2;
-  const bottomPadPx = fontPx * 0.3;
+  const lineHeightPx = fontPx * 1.4;
+  const legendBlockPx = lineHeightPx * 2 + fontPx * 1;
+  const bottomPadPx = fontPx * 0.8;
 
   const valueA = formatNumber(a * a, 2);
   const valueB = formatNumber(b * b, 2);

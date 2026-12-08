@@ -1,53 +1,91 @@
-# Pythagorean theorem visualizer
+# Formula gallery
 
-An interactive right triangle. Its three squares show that the areas on the two legs add up to the area on the hypotenuse. People change the legs with sliders, number fields, or by dragging a triangle corner.
+A gallery of six math formulas. The front page is a grid of formula cards. Each card links to a page where that formula is interactive, with controls and a live working panel.
 
-## Leg values
+## Gallery
+
+The gallery is the home page. It shows the six formulas in this order:
+
+1. Pythagorean theorem
+2. Quadratic formula
+3. Circle area
+4. Distance formula
+5. Sine and cosine
+6. Straight line equation
+
+The grid has three columns on desktop, two on tablet and one on phone. Each card shows the formula name, a short description and a static SVG preview of its visualizer. The whole card is a link to the formula page. The header nav links back to the gallery and to every formula.
+
+All pages use hash routing, so the static GitHub Pages host can serve them.
+
+## Shared controls
+
+Every interactive page uses the same slider and number field. Both have the same minimum, maximum and step. A change in either updates the other. Inputs show 1 decimal place unless the step is a whole number. Every result shows 2 decimal places with grouping.
+
+## Pythagorean theorem
+
+The existing visualizer keeps its behavior. Leg a and leg b run from 0.1 to 100.0 in steps of 0.1. The slider, number field and dragged corner all use that range. Computed values a², b², c² and c show 2 decimals.
+
+Presets: 0.3-0.4-0.5, 3-4-5, 5-12-13, 6-8-10, 8-15-17 and 60-80-100. A preset animates both legs over 560 ms.
+
+The triangle diagram keeps the legend inside its SVG. The legend and its bottom padding reserve enough vertical room for the two lines of a², b² and c² text at every viewport size, so the row is not clipped on desktop.
+
+## Quadratic formula
 
 | Value | Range | Step | Input decimals | Result decimals |
 | --- | --- | --- | --- | --- |
-| Leg a | 0.1 to 100.0 | 0.1 | 1 | 2 |
-| Leg b | 0.1 to 100.0 | 0.1 | 1 | 2 |
+| a | 0.1 to 5.0 | 0.1 | 1 | 2 |
+| b | -20.0 to 20.0 | 0.1 | 1 | 2 |
+| c | -20.0 to 20.0 | 0.1 | 1 | 2 |
 
-The slider, the number field and the dragged corner all use the same range and step. A change in one place updates the other two. Values snap to 0.1.
+The page plots the parabola over x = -10 to 10. The y axis rescales to fit the curve. It shows the discriminant b² - 4ac, the roots and the vertex. The working panel shows the quadratic formula steps. A positive discriminant gives two roots, zero gives one double root, and a negative discriminant shows no real roots plus the complex roots.
 
-Computed values: a², b², c², the sum a² + b², and c. All show exactly 2 decimal places, with grouping (for example 10,000.00).
+## Circle area
 
-## Diagram
+| Value | Range | Step | Input decimals | Result decimals |
+| --- | --- | --- | --- | --- |
+| Radius r | 0.1 to 50.0 | 0.1 | 1 | 2 |
 
-The diagram draws the right triangle, the square on each leg, and the square on the hypotenuse. A legend below the drawing shows a², b² and c² with their values.
+The circle is drawn to scale against a fixed grid with radius lines. The working panel shows area πr² and circumference 2πr with the substituted values.
 
-The viewBox grows around the drawing and the legend, so every part is visible at every value. Strokes use `vector-effect="non-scaling-stroke"`, so their width stays the same on screen. Label text and handles are sized in screen pixels: the component measures the drawing and converts those sizes into viewBox units, so they keep the same size while the drawing scales, including during a corner drag. Labels sit below the drawing, so they never overlap a square or leave the canvas.
+## Distance formula
 
-## Dragging
+| Value | Range | Step | Input decimals | Result decimals |
+| --- | --- | --- | --- | --- |
+| Point 1 x and y | -10.0 to 10.0 | 0.1 | 1 | 2 |
+| Point 2 x and y | -10.0 to 10.0 | 0.1 | 1 | 2 |
 
-Each corner handle changes one leg. The pointer movement is converted to leg units using the current drawing scale, then clamped to 0.1 to 100 and snapped to 0.1. The viewBox keeps adjusting during the drag, so labels and the full drawing stay inside the canvas.
+Both points are draggable on a fixed coordinate grid, and each coordinate also has a slider and number field for keyboard and typed input. The drawing shows the line, the delta x and delta y legs as a right triangle, and the midpoint. The working panel shows delta x, delta y, distance and midpoint with the formula.
 
-## Presets
+## Sine and cosine
 
-| Label | a | b | c |
-| --- | --- | --- | --- |
-| 0.3-0.4-0.5 | 0.3 | 0.4 | 0.5 |
-| 3-4-5 | 3 | 4 | 5 |
-| 5-12-13 | 5 | 12 | 13 |
-| 6-8-10 | 6 | 8 | 10 |
-| 8-15-17 | 8 | 15 | 17 |
-| 60-80-100 | 60 | 80 | 100 |
+| Value | Range | Step | Input decimals | Result decimals |
+| --- | --- | --- | --- | --- |
+| Amplitude A | 0.1 to 5.0 | 0.1 | 1 | 2 |
+| Frequency f | 0.1 to 5.0 | 0.1 | 1 | 2 |
+| Phase | -180 to 180 degrees | 1 | 0 | 2 |
 
-A preset animates both legs to the new values over 560 ms. The value is snapped to 0.1 at every frame.
+The plot draws sine and cosine from -360 to 360 degrees. The unit circle shows the phase angle with a ray and dot. The working panel shows the period 360 / f, the sine and cosine at the phase angle, and both equations with the inserted values.
 
-## Layout
+## Straight line equation
 
-On phones the canvas sits above the controls. On larger screens the canvas and the controls sit side by side. The working panel stays visible and shows the same formatted values as the diagram.
+| Value | Range | Step | Input decimals | Result decimals |
+| --- | --- | --- | --- | --- |
+| Slope m | -5.0 to 5.0 | 0.1 | 1 | 2 |
+| Intercept b | -10.0 to 10.0 | 0.1 | 1 | 2 |
+
+The page plots the line on a fixed grid with a rise over run triangle that runs 1 unit across wherever it fits inside the grid. The working panel shows the slope-intercept form y = mx + b and the point-slope form using the point at x = 1.
 
 ## Storybook
 
-Storybook uses the React + Vite + TypeScript setup from the Cafe template. Stories cover the triangle SVG, the leg slider with its number field, the working panel, the presets bar, the card and the layout. The triangle and working panel stories include a = 0.1 with b = 100 and a = 100 with b = 100.
-
-Run `npm run storybook` for the local Storybook. `npm run build` builds the app and the Storybook.
+Every component in `src/components` has a story. The gallery card story includes all six formulas. Each new visualizer has stories for its normal state and its edge cases.
 
 ## Defaults chosen by Cafe
 
-- Presets: the four existing triples plus 0.3-0.4-0.5 and 60-80-100.
-- Diagram labels: a legend below the drawing, so they cannot overlap the squares.
-- Animation duration: 560 ms.
+- Gallery order: the order listed above.
+- Quadratic a: positive only, from 0.1 to 5.0, so the plotted parabola always has a finite vertex and remains easy to read.
+- Quadratic plot window: x = -10 to 10 with a y axis that rescales.
+- Circle drawing: fixed 110-unit box, so the circle size changes with the radius.
+- Distance grid: -10 to 10 on both axes.
+- Trig plot: -360 to 360 degrees with frequency measured in turns per 360 degrees.
+- Line fixed point: x = 1 for the point-slope form. The rise over run triangle moves to a place where it stays inside the grid.
+- Input decimal places: 0 for the integer phase range, 1 for every other input.

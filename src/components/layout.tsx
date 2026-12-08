@@ -1,8 +1,16 @@
 import { NavLink, Outlet } from "react-router";
 
 import { cn } from "../lib/cn.ts";
+import { FORMULAS, formulaHref } from "../lib/formulas.ts";
 
-const links = [{ to: "/", label: "Home" }];
+const links = [
+  { to: "/", label: "Gallery", end: true },
+  ...FORMULAS.map((formula) => ({
+    to: formulaHref(formula.id),
+    label: formula.name,
+    end: false,
+  })),
+];
 
 export const Layout = () => (
   <div className="flex min-h-dvh flex-col">
@@ -11,15 +19,15 @@ export const Layout = () => (
         to="/"
         className="flex items-center px-4 text-sm font-semibold tracking-[0.1px] whitespace-nowrap text-[#f4f4f4] no-underline hover:text-[#f4f4f4] hover:no-underline md:pr-8"
       >
-        Pythagoras
+        Formula gallery
       </NavLink>
       {links.length > 1 && (
         <nav className="flex min-w-0 items-stretch overflow-x-auto">
-          {links.map(({ to, label }) => (
+          {links.map(({ to, label, end }) => (
             <NavLink
               key={to}
               to={to}
-              end
+              end={end}
               className={({ isActive }) =>
                 cn(
                   "relative flex items-center px-4 text-sm whitespace-nowrap text-shell-foreground no-underline hover:bg-shell-hover hover:text-[#f4f4f4] hover:no-underline",
