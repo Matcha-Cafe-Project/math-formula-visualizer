@@ -1,4 +1,11 @@
-export type Level = "grade-10" | "grade-11" | "grade-12" | "uni-1" | "uni-2";
+export type Level =
+  | "grade-10"
+  | "grade-11"
+  | "grade-12"
+  | "uni-1"
+  | "uni-2"
+  | "uni-3"
+  | "uni-4";
 
 export type Strand =
   | "algebra"
@@ -7,7 +14,14 @@ export type Strand =
   | "geometry"
   | "calculus"
   | "statistics"
-  | "matrices";
+  | "matrices"
+  | "sequences"
+  | "complex"
+  | "logarithms"
+  | "differential-equations"
+  | "multivariable"
+  | "linear-algebra"
+  | "discrete";
 
 export const LEVELS: { id: Level; label: string; intro: string }[] = [
   {
@@ -35,6 +49,16 @@ export const LEVELS: { id: Level; label: string; intro: string }[] = [
     label: "University year 2",
     intro: "Definite integration, matrix transformations and multivariable ideas.",
   },
+  {
+    id: "uni-3",
+    label: "University year 3",
+    intro: "Differential equations, double integrals, diagonalisation and sampling.",
+  },
+  {
+    id: "uni-4",
+    label: "University year 4",
+    intro: "Transforms, constrained optimisation and applied linear algebra.",
+  },
 ];
 
 export const STRANDS: { id: Strand; label: string }[] = [
@@ -45,6 +69,13 @@ export const STRANDS: { id: Strand; label: string }[] = [
   { id: "calculus", label: "Calculus" },
   { id: "statistics", label: "Statistics and probability" },
   { id: "matrices", label: "Matrices and vectors" },
+  { id: "sequences", label: "Sequences and series" },
+  { id: "complex", label: "Complex numbers" },
+  { id: "logarithms", label: "Logarithms and exponentials" },
+  { id: "differential-equations", label: "Differential equations" },
+  { id: "multivariable", label: "Multivariable calculus" },
+  { id: "linear-algebra", label: "Linear algebra" },
+  { id: "discrete", label: "Discrete maths" },
 ];
 
 export type Lesson = {
@@ -219,6 +250,303 @@ export const LESSONS: Lesson[] = [
     level: "uni-2",
     levels: ["uni-1", "uni-2"],
     strand: "matrices",
+  },
+  {
+    id: "straight-line-graphs",
+    slug: "straight-line-graphs",
+    title: "Gradient and straight-line graphs",
+    description: "Change the gradient and intercept and read the line and its equation.",
+    level: "grade-10",
+    levels: ["grade-10", "grade-11"],
+    strand: "algebra",
+  },
+  {
+    id: "right-triangle-trig",
+    slug: "right-triangle-trig",
+    title: "Right-triangle trigonometry",
+    description: "Use sine, cosine and tangent to link an angle with two sides.",
+    level: "grade-10",
+    levels: ["grade-10", "grade-11"],
+    strand: "trigonometry",
+  },
+  {
+    id: "probability-basics",
+    slug: "probability-basics",
+    title: "Probability and relative frequency",
+    description: "Compare expected counts with observed counts for a chance event.",
+    level: "grade-10",
+    levels: ["grade-10", "grade-11"],
+    strand: "statistics",
+  },
+  {
+    id: "arithmetic-sequences",
+    slug: "arithmetic-sequences",
+    title: "Arithmetic sequences",
+    description: "Add a fixed difference each term and read the nth term and sum.",
+    level: "grade-10",
+    levels: ["grade-10", "grade-11"],
+    strand: "sequences",
+  },
+  {
+    id: "index-laws",
+    slug: "index-laws",
+    title: "Index laws",
+    description: "Multiply and divide powers of the same base and see the exponents add.",
+    level: "grade-10",
+    levels: ["grade-10", "grade-11"],
+    strand: "algebra",
+  },
+  {
+    id: "quadratic-formula",
+    slug: "quadratic-formula",
+    title: "Quadratic formula and discriminant",
+    description: "Change the coefficients and watch the roots move across the parabola.",
+    level: "grade-11",
+    levels: ["grade-10", "grade-11"],
+    strand: "algebra",
+  },
+  {
+    id: "exponential-growth-decay",
+    slug: "exponential-growth-decay",
+    title: "Exponential growth and decay",
+    description: "Set a starting amount and a rate and watch the curve rise or fall.",
+    level: "grade-11",
+    levels: ["grade-11", "grade-12"],
+    strand: "logarithms",
+  },
+  {
+    id: "logarithm-laws",
+    slug: "logarithm-laws",
+    title: "Logarithm laws",
+    description: "See a product become a sum and a power become a multiplier.",
+    level: "grade-11",
+    levels: ["grade-11", "grade-12"],
+    strand: "logarithms",
+  },
+  {
+    id: "geometric-sequences",
+    slug: "geometric-sequences",
+    title: "Geometric sequences and series",
+    description: "Multiply by a fixed ratio each term and watch the partial sum settle.",
+    level: "grade-11",
+    levels: ["grade-11", "grade-12"],
+    strand: "sequences",
+  },
+  {
+    id: "trig-graphs",
+    slug: "trig-graphs",
+    title: "Amplitude, period and phase",
+    description: "Stretch and shift a sine wave and track its equation.",
+    level: "grade-11",
+    levels: ["grade-11", "grade-12"],
+    strand: "trigonometry",
+  },
+  {
+    id: "calculus-rules",
+    slug: "calculus-rules",
+    title: "Product, quotient and chain rules",
+    description: "Differentiate a product or composite and compare both curves.",
+    level: "grade-12",
+    levels: ["grade-12", "uni-1"],
+    strand: "calculus",
+  },
+  {
+    id: "optimisation",
+    slug: "optimisation",
+    title: "Optimisation with derivatives",
+    description: "Find the highest and lowest points and read the critical values.",
+    level: "grade-12",
+    levels: ["grade-12", "uni-1"],
+    strand: "calculus",
+  },
+  {
+    id: "integration-substitution",
+    slug: "integration-substitution",
+    title: "Integration by substitution",
+    description: "Reshape an integrand and see the shaded area stay the same.",
+    level: "grade-12",
+    levels: ["grade-12", "uni-1"],
+    strand: "calculus",
+  },
+  {
+    id: "binomial-distribution",
+    slug: "binomial-distribution",
+    title: "Binomial distribution",
+    description: "Set the trials and the success chance and read the probability bars.",
+    level: "grade-12",
+    levels: ["grade-12", "uni-1"],
+    strand: "statistics",
+  },
+  {
+    id: "complex-plane",
+    slug: "complex-plane",
+    title: "Complex numbers on the plane",
+    description: "Move a complex number and read its modulus and argument.",
+    level: "grade-12",
+    levels: ["grade-12", "uni-1"],
+    strand: "complex",
+  },
+  {
+    id: "area-between-curves",
+    slug: "area-between-curves",
+    title: "Area between two curves",
+    description: "Shade the gap between two curves and integrate the difference.",
+    level: "grade-12",
+    levels: ["grade-11", "grade-12"],
+    strand: "calculus",
+  },
+  {
+    id: "series-partial-sums",
+    slug: "series-partial-sums",
+    title: "Series and partial sums",
+    description: "Add terms one at a time and watch a sum converge or diverge.",
+    level: "uni-1",
+    levels: ["grade-12", "uni-1"],
+    strand: "sequences",
+  },
+  {
+    id: "complex-polar",
+    slug: "complex-polar",
+    title: "Polar form and complex multiplication",
+    description: "Multiply complex numbers by adding angles and multiplying lengths.",
+    level: "uni-1",
+    levels: ["uni-1"],
+    strand: "complex",
+  },
+  {
+    id: "determinants-inverses",
+    slug: "determinants-inverses",
+    title: "Determinants and inverses",
+    description: "Change a 2 by 2 matrix and watch its area scale and inverse.",
+    level: "uni-1",
+    levels: ["uni-1", "uni-2"],
+    strand: "linear-algebra",
+  },
+  {
+    id: "partial-derivatives",
+    slug: "partial-derivatives",
+    title: "Partial derivatives",
+    description: "Slice a surface along each axis and read the two slopes.",
+    level: "uni-1",
+    levels: ["uni-1", "uni-2"],
+    strand: "multivariable",
+  },
+  {
+    id: "taylor-series",
+    slug: "taylor-series",
+    title: "Taylor series approximation",
+    description: "Add polynomial terms and watch the approximation hug a curve.",
+    level: "uni-1",
+    levels: ["uni-1", "uni-2"],
+    strand: "sequences",
+  },
+  {
+    id: "integration-by-parts",
+    slug: "integration-by-parts",
+    title: "Integration by parts",
+    description: "Turn a product integral into a simpler one and compare the results.",
+    level: "uni-2",
+    levels: ["uni-2"],
+    strand: "calculus",
+  },
+  {
+    id: "first-order-ode",
+    slug: "first-order-ode",
+    title: "First-order differential equations",
+    description: "Set a growth rate and starting value and trace the solution curve.",
+    level: "uni-2",
+    levels: ["uni-2", "uni-3"],
+    strand: "differential-equations",
+  },
+  {
+    id: "gradient-directional",
+    slug: "gradient-directional",
+    title: "Gradient and directional derivative",
+    description: "Point the gradient uphill and read the slope in any direction.",
+    level: "uni-2",
+    levels: ["uni-2", "uni-3"],
+    strand: "multivariable",
+  },
+  {
+    id: "eigenvalues",
+    slug: "eigenvalues",
+    title: "Eigenvalues and eigenvectors",
+    description: "Find the directions a matrix stretches without turning them.",
+    level: "uni-2",
+    levels: ["uni-2", "uni-3"],
+    strand: "linear-algebra",
+  },
+  {
+    id: "continuous-distributions",
+    slug: "continuous-distributions",
+    title: "Continuous probability densities",
+    description: "Change an exponential density and read the area past a value.",
+    level: "uni-2",
+    levels: ["uni-2", "uni-3"],
+    strand: "statistics",
+  },
+  {
+    id: "second-order-ode",
+    slug: "second-order-ode",
+    title: "Second-order differential equations",
+    description: "Set the damping and stiffness and watch the solution ring or settle.",
+    level: "uni-3",
+    levels: ["uni-3", "uni-4"],
+    strand: "differential-equations",
+  },
+  {
+    id: "double-integrals",
+    slug: "double-integrals",
+    title: "Double integrals over a region",
+    description: "Sum a surface over a rectangle and read the volume underneath.",
+    level: "uni-3",
+    levels: ["uni-3", "uni-4"],
+    strand: "multivariable",
+  },
+  {
+    id: "matrix-diagonalisation",
+    slug: "matrix-diagonalisation",
+    title: "Matrix diagonalisation",
+    description: "Write a matrix as a stretch along its own eigenvectors.",
+    level: "uni-3",
+    levels: ["uni-3", "uni-4"],
+    strand: "linear-algebra",
+  },
+  {
+    id: "central-limit-theorem",
+    slug: "central-limit-theorem",
+    title: "Central limit theorem",
+    description: "Average more samples and watch the histogram turn into a bell.",
+    level: "uni-3",
+    levels: ["uni-3", "uni-4"],
+    strand: "statistics",
+  },
+  {
+    id: "graph-shortest-path",
+    slug: "graph-shortest-path",
+    title: "Graphs and shortest paths",
+    description: "Change edge weights and find the cheapest route between nodes.",
+    level: "uni-3",
+    levels: ["uni-3", "uni-4"],
+    strand: "discrete",
+  },
+  {
+    id: "laplace-transform",
+    slug: "laplace-transform",
+    title: "Laplace transforms",
+    description: "Turn a decaying signal into a function of a new variable.",
+    level: "uni-4",
+    levels: ["uni-4"],
+    strand: "differential-equations",
+  },
+  {
+    id: "lagrange-multipliers",
+    slug: "lagrange-multipliers",
+    title: "Lagrange multipliers",
+    description: "Find the best point on a constraint by matching two gradients.",
+    level: "uni-4",
+    levels: ["uni-4"],
+    strand: "multivariable",
   },
 ];
 

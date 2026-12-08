@@ -97,15 +97,17 @@ export const Layout = () => {
     const update = () => {
       const available = Math.floor(nav.getBoundingClientRect().width);
       const children = Array.from(measure.children) as HTMLElement[];
-      if (children.length !== topicLinks.length + 2) return;
+      if (children.length !== topicLinks.length + 3) return;
+      if (available <= 0) return;
 
       const widths = children.map((child) =>
         Math.ceil(child.getBoundingClientRect().width),
       );
-      const galleryWidth = widths[0];
       const moreWidth = widths[widths.length - 1];
-      const itemWidths = widths.slice(1, -1);
-      const total = itemWidths.reduce((sum, width) => sum + width, galleryWidth);
+      const galleryWidth = widths[1];
+      const itemWidths = widths.slice(2, -1);
+      const total =
+        galleryWidth + itemWidths.reduce((sum, width) => sum + width, 0);
 
       let next = itemWidths.length;
       if (total > available) {
@@ -210,6 +212,7 @@ export const Layout = () => {
             <span className="flex shrink-0 items-center px-4 text-sm font-semibold tracking-[0.1px] whitespace-nowrap md:pr-8">
               Math gallery
             </span>
+            <span className={measureItemClass}>Gallery</span>
             {topicLinks.map((link) => (
               <span key={link.to} className={measureItemClass}>
                 {link.label}

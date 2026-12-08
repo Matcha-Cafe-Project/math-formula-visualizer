@@ -19,7 +19,7 @@ export const LessonCard = ({ lesson }: { lesson: Lesson }) => (
   >
     <Card className="flex h-full flex-col gap-3 transition-colors motion-reduce:transition-none group-hover:bg-layer-hover group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[var(--ui-ring)]">
       <div className="aspect-[16/10] w-full bg-background p-2">
-        <LessonPreview id={lesson.id} />
+        <LessonPreview id={lesson.id} strand={lesson.strand} />
       </div>
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-1">

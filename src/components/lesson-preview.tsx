@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { DIAGRAM_COLORS } from "../lib/colors.ts";
+import type { Strand } from "../lib/curriculum.ts";
 
 const AXIS = "#8d8d8d";
 const GRID = "#393939";
@@ -217,7 +218,170 @@ const previews: Record<string, ReactNode> = {
   ),
 };
 
-export const LessonPreview = ({ id }: { id: string }) => (
+const axes = (
+  <>
+    <line x1={8} y1={60} x2={152} y2={60} stroke={AXIS} strokeWidth={1} />
+    <line x1={72} y1={6} x2={72} y2={94} stroke={AXIS} strokeWidth={1} />
+  </>
+);
+
+const bars = (
+  <g fill={DIAGRAM_COLORS.a}>
+    <rect x={30} y={58} width={16} height={30} fillOpacity={0.45} />
+    <rect x={54} y={38} width={16} height={50} fillOpacity={0.75} />
+    <rect x={78} y={22} width={16} height={66} />
+    <rect x={102} y={40} width={16} height={48} fillOpacity={0.7} />
+    <rect x={126} y={56} width={16} height={32} fillOpacity={0.4} />
+  </g>
+);
+
+const strandFallbacks: Record<Strand, ReactNode> = {
+  algebra: (
+    <g>
+      <Grid />
+      {axes}
+      <line x1={14} y1={82} x2={146} y2={24} stroke={DIAGRAM_COLORS.a} strokeWidth={2.5} />
+      <circle cx={72} cy={64} r={4} fill={DIAGRAM_COLORS.c} />
+    </g>
+  ),
+  functions: (
+    <g>
+      <Grid />
+      {axes}
+      <path d={curve((x) => 76 - 0.014 * (x - 80) ** 2)} fill="none" stroke={DIAGRAM_COLORS.a} strokeWidth={2.5} />
+      <circle cx={80} cy={76} r={4} fill={DIAGRAM_COLORS.c} />
+    </g>
+  ),
+  trigonometry: (
+    <g>
+      <Grid />
+      <line x1={8} y1={50} x2={152} y2={50} stroke={AXIS} strokeWidth={1} />
+      <path d={curve((x) => 50 - 32 * Math.sin(((x - 8) / 144) * Math.PI * 2))} fill="none" stroke={DIAGRAM_COLORS.a} strokeWidth={2.5} />
+      <circle cx={44} cy={18} r={4} fill={DIAGRAM_COLORS.c} />
+    </g>
+  ),
+  geometry: (
+    <g>
+      <polygon points="26,82 132,82 100,22" fill={DIAGRAM_COLORS.a} fillOpacity={0.18} stroke={DIAGRAM_COLORS.a} strokeWidth={2} />
+      <circle cx={100} cy={22} r={4} fill={DIAGRAM_COLORS.c} />
+    </g>
+  ),
+  calculus: (
+    <g>
+      <Grid />
+      {axes}
+      <path d={curve((x) => 78 - 0.012 * (x - 60) ** 2, 16, 148)} fill="none" stroke={DIAGRAM_COLORS.a} strokeWidth={2.5} />
+      <line x1={26} y1={74} x2={132} y2={26} stroke={DIAGRAM_COLORS.b} strokeWidth={2} />
+      <circle cx={88} cy={44} r={4} fill={DIAGRAM_COLORS.c} />
+    </g>
+  ),
+  statistics: (
+    <g>
+      <line x1={16} y1={90} x2={150} y2={90} stroke={AXIS} strokeWidth={1} />
+      {bars}
+      <line x1={80} y1={14} x2={80} y2={92} stroke={DIAGRAM_COLORS.c} strokeWidth={2} strokeDasharray="4 3" />
+    </g>
+  ),
+  matrices: (
+    <g>
+      <Grid />
+      <line x1={30} y1={76} x2={30} y2={14} stroke={AXIS} strokeWidth={1} />
+      <line x1={20} y1={76} x2={142} y2={76} stroke={AXIS} strokeWidth={1} />
+      <line x1={30} y1={76} x2={106} y2={28} stroke={DIAGRAM_COLORS.a} strokeWidth={2.5} />
+      <line x1={30} y1={76} x2={96} y2={76} stroke={DIAGRAM_COLORS.b} strokeWidth={2.5} />
+      <circle cx={106} cy={28} r={4} fill={DIAGRAM_COLORS.c} />
+    </g>
+  ),
+  sequences: (
+    <g>
+      <line x1={12} y1={84} x2={150} y2={84} stroke={AXIS} strokeWidth={1} />
+      {Array.from({ length: 7 }, (_, index) => {
+        const x = 22 + index * 19;
+        const y = 72 - index * 9;
+        return (
+          <g key={index}>
+            <line x1={x} y1={84} x2={x} y2={y} stroke={DIAGRAM_COLORS.b} strokeWidth={1.5} />
+            <circle cx={x} cy={y} r={3.5} fill={DIAGRAM_COLORS.a} />
+          </g>
+        );
+      })}
+    </g>
+  ),
+  complex: (
+    <g>
+      <Grid />
+      <line x1={10} y1={56} x2={150} y2={56} stroke={AXIS} strokeWidth={1} />
+      <line x1={80} y1={6} x2={80} y2={94} stroke={AXIS} strokeWidth={1} />
+      <circle cx={80} cy={56} r={34} fill="none" stroke={DIAGRAM_COLORS.b} strokeWidth={1.5} />
+      <line x1={80} y1={56} x2={108} y2={28} stroke={DIAGRAM_COLORS.a} strokeWidth={2.5} />
+      <circle cx={108} cy={28} r={4} fill={DIAGRAM_COLORS.c} />
+    </g>
+  ),
+  logarithms: (
+    <g>
+      <Grid />
+      {axes}
+      <path d={curve((x) => 82 - 0.0025 * (x - 20) ** 2, 14, 148)} fill="none" stroke={DIAGRAM_COLORS.a} strokeWidth={2.5} />
+      <circle cx={120} cy={18} r={4} fill={DIAGRAM_COLORS.c} />
+    </g>
+  ),
+  "differential-equations": (
+    <g>
+      <Grid />
+      {axes}
+      <path d={curve((x) => 74 - 0.006 * (x - 70) ** 2, 16, 146)} fill="none" stroke={DIAGRAM_COLORS.a} strokeWidth={2.5} />
+      <path d={curve((x) => 60 - 0.006 * (x - 60) ** 2, 16, 140)} fill="none" stroke={DIAGRAM_COLORS.b} strokeWidth={1.5} strokeDasharray="5 3" />
+      <circle cx={110} cy={38} r={4} fill={DIAGRAM_COLORS.c} />
+    </g>
+  ),
+  multivariable: (
+    <g>
+      <Grid />
+      <ellipse cx={80} cy={50} rx={54} ry={22} fill="none" stroke={DIAGRAM_COLORS.a} strokeWidth={1.5} />
+      <ellipse cx={80} cy={50} rx={36} ry={14} fill="none" stroke={DIAGRAM_COLORS.b} strokeWidth={1.5} />
+      <ellipse cx={80} cy={50} rx={18} ry={7} fill="none" stroke={DIAGRAM_COLORS.c} strokeWidth={1.5} />
+      <line x1={80} y1={50} x2={112} y2={30} stroke={DIAGRAM_COLORS.c} strokeWidth={2.5} />
+      <circle cx={112} cy={30} r={3.5} fill={DIAGRAM_COLORS.c} />
+    </g>
+  ),
+  "linear-algebra": (
+    <g>
+      <Grid />
+      <line x1={8} y1={58} x2={152} y2={58} stroke={AXIS} strokeWidth={1} />
+      <line x1={64} y1={6} x2={64} y2={94} stroke={AXIS} strokeWidth={1} />
+      <polygon points="64,58 64,30 92,30 92,58" fill={DIAGRAM_COLORS.b} fillOpacity={0.16} stroke={DIAGRAM_COLORS.b} strokeWidth={1.5} strokeDasharray="4 3" />
+      <polygon points="64,58 100,42 128,58 92,74" fill={DIAGRAM_COLORS.a} fillOpacity={0.22} stroke={DIAGRAM_COLORS.a} strokeWidth={2} />
+      <circle cx={128} cy={58} r={4} fill={DIAGRAM_COLORS.c} />
+    </g>
+  ),
+  discrete: (
+    <g>
+      <g stroke={DIAGRAM_COLORS.b} strokeWidth={1.5}>
+        <line x1={30} y1={30} x2={80} y2={24} />
+        <line x1={80} y1={24} x2={126} y2={40} />
+        <line x1={30} y1={30} x2={54} y2={76} />
+        <line x1={54} y1={76} x2={126} y2={40} />
+        <line x1={80} y1={24} x2={54} y2={76} />
+      </g>
+      {[
+        [30, 30],
+        [80, 24],
+        [126, 40],
+        [54, 76],
+      ].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r={5} fill={DIAGRAM_COLORS.a} />
+      ))}
+    </g>
+  ),
+};
+
+export const LessonPreview = ({
+  id,
+  strand,
+}: {
+  id: string;
+  strand?: Strand;
+}) => (
   <svg
     viewBox="0 0 160 100"
     className="h-full w-full"
@@ -226,11 +390,12 @@ export const LessonPreview = ({ id }: { id: string }) => (
     preserveAspectRatio="xMidYMid meet"
   >
     <rect width={160} height={100} fill="transparent" />
-    {previews[id] ?? (
-      <g>
-        <Grid />
-        <path d={curve((x) => 70 - 0.008 * (x - 80) ** 2)} fill="none" stroke={DIAGRAM_COLORS.a} strokeWidth={2} />
-      </g>
-    )}
+    {previews[id] ??
+      (strand ? strandFallbacks[strand] : undefined) ?? (
+        <g>
+          <Grid />
+          <path d={curve((x) => 70 - 0.008 * (x - 80) ** 2)} fill="none" stroke={DIAGRAM_COLORS.a} strokeWidth={2} />
+        </g>
+      )}
   </svg>
 );

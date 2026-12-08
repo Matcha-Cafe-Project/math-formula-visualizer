@@ -13,6 +13,8 @@ The site uses hash routing, so GitHub Pages can serve every page without server 
 | grade-12 | Grade 12 | Calculus, advanced trigonometry, inverse functions and probability models. |
 | uni-1 | University year 1 | Limits, derivatives, vectors, matrices and the normal distribution. |
 | uni-2 | University year 2 | Definite integration, matrix transformations and multivariable ideas. |
+| uni-3 | University year 3 | Differential equations, double integrals, diagonalisation and sampling. |
+| uni-4 | University year 4 | Transforms, constrained optimisation and applied linear algebra. |
 
 ## Topic strands
 
@@ -27,6 +29,13 @@ The filter row shows one chip per strand plus a show all chip. Clicking a strand
 | calculus | Calculus |
 | statistics | Statistics and probability |
 | matrices | Matrices and vectors |
+| sequences | Sequences and series |
+| complex | Complex numbers |
+| logarithms | Logarithms and exponentials |
+| differential-equations | Differential equations |
+| multivariable | Multivariable calculus |
+| linear-algebra | Linear algebra |
+| discrete | Discrete maths |
 
 ## Gallery cards
 
@@ -56,6 +65,39 @@ The six original formulas appear in an "Original formula gallery" section below 
 | Normal distribution and z-scores | University year 1 | Statistics and probability | University year 1 |
 | Definite integral and area under a curve | University year 2 | Calculus | University year 1, University year 2 |
 | Matrix multiplication and transformations | University year 2 | Matrices and vectors | University year 1, University year 2 |
+| Gradient and straight-line graphs | Grade 10 | Algebra | Grade 10, Grade 11 |
+| Right-triangle trigonometry | Grade 10 | Trigonometry | Grade 10, Grade 11 |
+| Probability and relative frequency | Grade 10 | Statistics and probability | Grade 10, Grade 11 |
+| Arithmetic sequences | Grade 10 | Sequences and series | Grade 10, Grade 11 |
+| Index laws | Grade 10 | Algebra | Grade 10, Grade 11 |
+| Quadratic formula and discriminant | Grade 11 | Algebra | Grade 10, Grade 11 |
+| Exponential growth and decay | Grade 11 | Logarithms and exponentials | Grade 11, Grade 12 |
+| Logarithm laws | Grade 11 | Logarithms and exponentials | Grade 11, Grade 12 |
+| Geometric sequences and series | Grade 11 | Sequences and series | Grade 11, Grade 12 |
+| Amplitude, period and phase | Grade 11 | Trigonometry | Grade 11, Grade 12 |
+| Product, quotient and chain rules | Grade 12 | Calculus | Grade 12, University year 1 |
+| Optimisation with derivatives | Grade 12 | Calculus | Grade 12, University year 1 |
+| Integration by substitution | Grade 12 | Calculus | Grade 12, University year 1 |
+| Binomial distribution | Grade 12 | Statistics and probability | Grade 12, University year 1 |
+| Complex numbers on the plane | Grade 12 | Complex numbers | Grade 12, University year 1 |
+| Area between two curves | Grade 12 | Calculus | Grade 11, Grade 12 |
+| Series and partial sums | University year 1 | Sequences and series | Grade 12, University year 1 |
+| Polar form and complex multiplication | University year 1 | Complex numbers | University year 1 |
+| Determinants and inverses | University year 1 | Linear algebra | University year 1, University year 2 |
+| Partial derivatives | University year 1 | Multivariable calculus | University year 1, University year 2 |
+| Taylor series approximation | University year 1 | Sequences and series | University year 1, University year 2 |
+| Integration by parts | University year 2 | Calculus | University year 2 |
+| First-order differential equations | University year 2 | Differential equations | University year 2, University year 3 |
+| Gradient and directional derivative | University year 2 | Multivariable calculus | University year 2, University year 3 |
+| Eigenvalues and eigenvectors | University year 2 | Linear algebra | University year 2, University year 3 |
+| Continuous probability densities | University year 2 | Statistics and probability | University year 2, University year 3 |
+| Second-order differential equations | University year 3 | Differential equations | University year 3, University year 4 |
+| Double integrals over a region | University year 3 | Multivariable calculus | University year 3, University year 4 |
+| Matrix diagonalisation | University year 3 | Linear algebra | University year 3, University year 4 |
+| Central limit theorem | University year 3 | Statistics and probability | University year 3, University year 4 |
+| Graphs and shortest paths | University year 3 | Discrete maths | University year 3, University year 4 |
+| Laplace transforms | University year 4 | Differential equations | University year 4 |
+| Lagrange multipliers | University year 4 | Multivariable calculus | University year 4 |
 
 ## Shared lesson page
 
@@ -103,6 +145,80 @@ Working cards reserve space for status messages that change with the values, so 
 | Normal distribution | standard deviation sigma | 0.5 to 5.0 | 0.1 | 1 | 2 |
 | Normal distribution | value x | -15.0 to 15.0 | 0.1 | 1 | 2 |
 | Matrix transformations | entries a, b, c, d | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| Straight-line graphs | gradient m | -5.0 to 5.0 | 0.1 | 1 | 2 |
+| Straight-line graphs | intercept c | -10.0 to 10.0 | 0.1 | 1 | 2 |
+| Right-triangle trigonometry | angle theta | 10 to 75 degrees | 1 | 0 | 2 |
+| Right-triangle trigonometry | adjacent side | 1.0 to 10.0 | 0.1 | 1 | 2 |
+| Probability basics | probability p | 0.00 to 1.00 | 0.05 | 2 | 2 |
+| Probability basics | trials n | 1 to 200 | 1 | 0 | 2 |
+| Arithmetic sequences | first term a | -10.0 to 10.0 | 0.1 | 1 | 2 |
+| Arithmetic sequences | difference d | -5.0 to 5.0 | 0.1 | 1 | 2 |
+| Arithmetic sequences | terms n | 1 to 20 | 1 | 0 | 2 |
+| Index laws | base b | 2 to 5 | 1 | 0 | 2 |
+| Index laws | exponents m and n | 0 to 4 | 1 | 0 | 2 |
+| Quadratic formula | coefficients a, b, c | a -3.0 to 3.0, b and c -10.0 to 10.0 | 0.1 | 1 | 2 |
+| Exponential growth and decay | starting amount A | 0.5 to 10.0 | 0.1 | 1 | 2 |
+| Exponential growth and decay | rate r | -0.50 to 0.50 | 0.01 | 2 | 2 |
+| Exponential growth and decay | time t | 0.0 to 10.0 | 0.1 | 1 | 2 |
+| Logarithm laws | base b | 2 to 10 | 1 | 0 | 2 |
+| Logarithm laws | numbers x and y | 0.2 to 5.0 | 0.1 | 1 | 2 |
+| Geometric sequences | first term a | -10.0 to 10.0 | 0.1 | 1 | 2 |
+| Geometric sequences | ratio r | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| Geometric sequences | terms n | 1 to 15 | 1 | 0 | 2 |
+| Trig graphs | amplitude A | 0.2 to 3.0 | 0.1 | 1 | 2 |
+| Trig graphs | frequency B | 0.5 to 4.0 | 0.1 | 1 | 2 |
+| Trig graphs | phase shift C | -180 to 180 degrees | 5 | 0 | 2 |
+| Calculus rules | scale a | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| Calculus rules | decay b | -1.0 to 2.0 | 0.1 | 1 | 2 |
+| Optimisation | turn a | 0.1 to 10.0 | 0.1 | 1 | 2 |
+| Optimisation | lift b | -10.0 to 10.0 | 0.1 | 1 | 2 |
+| Integration substitution | shift a | 0.0 to 5.0 | 0.1 | 1 | 2 |
+| Integration substitution | upper limit t | 0.0 to 4.0 | 0.1 | 1 | 2 |
+| Binomial distribution | trials n | 1 to 20 | 1 | 0 | 2 |
+| Binomial distribution | success chance p | 0.05 to 0.95 | 0.05 | 2 | 2 |
+| Complex plane | real and imaginary parts | -5.0 to 5.0 | 0.1 | 1 | 2 |
+| Area between curves | top a | -2.0 to 8.0 | 0.1 | 1 | 2 |
+| Area between curves | bottom b | -3.0 to 3.0 | 0.1 | 1 | 2 |
+| Series partial sums | first term a | 0.1 to 5.0 | 0.1 | 1 | 2 |
+| Series partial sums | ratio r | -1.00 to 1.00 | 0.05 | 2 | 2 |
+| Series partial sums | terms n | 1 to 40 | 1 | 0 | 2 |
+| Complex polar | modulus r | 0.2 to 3.0 | 0.1 | 1 | 2 |
+| Complex polar | angle theta | -180 to 180 degrees | 1 | 0 | 2 |
+| Determinants and inverses | entries a, b, c, d | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| Partial derivatives | x² weight a | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| Partial derivatives | y² weight b | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| Partial derivatives | point x0 and y0 | -3.0 to 3.0 | 0.1 | 1 | 2 |
+| Taylor series | terms n | 0 to 10 | 1 | 0 | 2 |
+| Taylor series | centre c | -1.0 to 1.0 | 0.1 | 1 | 2 |
+| Integration by parts | rate a | 0.1 to 2.0 | 0.1 | 1 | 2 |
+| Integration by parts | upper limit t | 0.0 to 3.0 | 0.1 | 1 | 2 |
+| First-order ODE | rate k | -1.0 to 1.0 | 0.1 | 1 | 2 |
+| First-order ODE | input c | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| First-order ODE | start y0 | 0.0 to 6.0 | 0.1 | 1 | 2 |
+| First-order ODE | time t | 0.0 to 6.0 | 0.1 | 1 | 2 |
+| Gradient directional | x² weight a | 0.1 to 2.0 | 0.1 | 1 | 2 |
+| Gradient directional | y² weight b | 0.1 to 2.0 | 0.1 | 1 | 2 |
+| Gradient directional | point x0 and y0 | -3.0 to 3.0 | 0.1 | 1 | 2 |
+| Gradient directional | direction theta | 0 to 360 degrees | 5 | 0 | 2 |
+| Eigenvalues | entries a, b, c, d | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| Continuous distributions | rate lambda | 0.2 to 3.0 | 0.1 | 1 | 2 |
+| Continuous distributions | value x | 0.0 to 6.0 | 0.1 | 1 | 2 |
+| Second-order ODE | damping zeta | 0.00 to 2.00 | 0.05 | 2 | 2 |
+| Second-order ODE | stiffness omega | 0.5 to 3.0 | 0.1 | 1 | 2 |
+| Double integrals | base a | -2.0 to 4.0 | 0.1 | 1 | 2 |
+| Double integrals | x slope b | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| Double integrals | width w and height h | 1.0 to 5.0 | 0.1 | 1 | 2 |
+| Matrix diagonalisation | top a | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| Matrix diagonalisation | off-diagonal b | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| Matrix diagonalisation | bottom d | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| Central limit theorem | sample size n | 1 to 50 | 1 | 0 | 2 |
+| Central limit theorem | number of samples | 50 to 1000 | 50 | 0 | 2 |
+| Graphs and shortest paths | edge weights w1, w2, w3 | 0.0 to 10.0 | 0.5 | 1 | 1 |
+| Laplace transforms | decay a | 0.1 to 2.0 | 0.1 | 1 | 3 |
+| Laplace transforms | transform variable s | 0.5 to 5.0 | 0.1 | 1 | 3 |
+| Lagrange multipliers | target x weight | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| Lagrange multipliers | target y weight | -2.0 to 2.0 | 0.1 | 1 | 2 |
+| Lagrange multipliers | constraint radius | 1.0 to 5.0 | 0.1 | 1 | 2 |
 
 ## Navigation
 
@@ -114,13 +230,13 @@ Below the medium breakpoint the horizontal nav is replaced by a hamburger button
 
 ## Defaults chosen by Cafe
 
-- Grade system: grades 10, 11 and 12 plus university year 1 and year 2, replacing NCEA level names.
-- Topic strands: algebra, functions, trigonometry, geometry, calculus, statistics and probability, matrices and vectors.
-- Lesson count: 18 curriculum lessons, with at least two per strand.
+- Grade system: grades 10, 11 and 12 plus university years 1, 2, 3 and 4, replacing NCEA level names. Nothing postgrad.
+- Topic strands: algebra, functions, trigonometry, geometry, calculus, statistics and probability, matrices and vectors, sequences and series, complex numbers, logarithms and exponentials, differential equations, multivariable calculus, linear algebra, and discrete maths.
+- Lesson count: 51 curriculum lessons, with at least two per strand.
 - Lesson placement: each lesson appears under one primary level section, while its tags list every level it applies to.
 - Filter behaviour: one active strand at a time, clicking the active chip clears it, and the original formula section is hidden while a strand is active.
 - Original six formula pages: kept in a separate section below the curriculum gallery.
-- Desktop nav overflow: keep the app name and Gallery, fill the rest of the line with topic links, and move every link that does not fit into one More dropdown menu. No wrapping and no horizontal nav scroll.
+- Desktop nav overflow: keep the app name and Gallery, fill the rest of the line with topic links, and move every link that does not fit into one More dropdown menu. No wrapping and no horizontal nav scroll. The visible count measures only the links inside the nav, reserves the More button only when links overflow, and clamps the count so the row never exceeds the nav width.
 - Mobile nav: hamburger menu below the medium breakpoint.
 - Plot component: shared `Plot` SVG with an adaptive grid step and fixed viewBox.
 - Reduced motion: hover transitions are cut to near zero and the card arrow does not move when the reader asks for reduced motion.
