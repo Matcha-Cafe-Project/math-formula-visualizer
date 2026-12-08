@@ -10,7 +10,11 @@ type Props = {
 export const StrandFilter = ({ active, onChange }: Props) => (
   <div className="flex flex-col gap-2">
     <p className="text-xs text-muted-foreground">Filter by topic</p>
-    <div className="flex flex-wrap gap-2">
+    <div
+      role="group"
+      aria-label="Filter lessons by topic"
+      className="flex flex-wrap gap-2"
+    >
       <Button
         data-variant={active === null ? "solid" : "outline"}
         aria-pressed={active === null}

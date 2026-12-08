@@ -1,4 +1,5 @@
 import { CurveLesson } from "../../components/curve-lesson.tsx";
+import { LessonExplanation } from "../../components/math.tsx";
 import { DIAGRAM_COLORS } from "../../lib/colors.ts";
 import { formatNumber } from "../../lib/geometry.ts";
 
@@ -13,17 +14,20 @@ export const TrigGraphs = () => (
     params={[
       { key: "a", label: "Amplitude A", min: 0.2, max: 3, step: 0.1, initial: 1 },
       { key: "b", label: "Frequency B", min: 0.5, max: 4, step: 0.1, initial: 1 },
-      { key: "c", label: "Phase shift C", min: -180, max: 180, step: 5, initial: 0, decimals: 0 },
+      { key: "c", label: "Phase shift C", min: -180, max: 180, step: 5, initial: 0, decimals: 0, unit: "degrees" },
     ]}
     build={({ a, b, c }) => {
       const radiansPerDegree = DEGREES_TO_RADIANS;
       const period = 360 / b;
+      const yStep = a <= 0.5 ? 0.2 : a <= 1 ? 0.5 : 1;
       const f = (x: number) => a * Math.sin(b * (x - c) * radiansPerDegree);
       return {
         xMin: -360,
         xMax: 360,
         xStep: 90,
-        yStep: 1,
+        yStep,
+        xLabel: "Angle x (degrees)",
+        yLabel: "y",
         curves: [
           { fn: f, color: DIAGRAM_COLORS.a },
           { fn: () => a, color: DIAGRAM_COLORS.b, dashed: true, width: 1.5 },
@@ -32,7 +36,7 @@ export const TrigGraphs = () => (
         ],
         markers: [{ x: c, y: 0 }],
         plotTitle: "The wave y = A sin(B(x - C))",
-        caption: "Blue is the sine wave. Green dashed lines mark the top and bottom. Purple marks the phase shift.",
+        caption: "Blue is the sine wave. Green dashed lines mark the top and bottom of the wave. The purple dot marks the phase shift, and the purple dashed line is the middle.",
         plotLabel: `A sine wave with amplitude ${formatNumber(a, 1)}, frequency ${formatNumber(b, 1)} and phase shift ${formatNumber(c, 0)} degrees. Its period is ${formatNumber(period, 2)} degrees.`,
         rows: [
           { label: "Amplitude A", value: formatNumber(a, 1) },
@@ -58,18 +62,27 @@ export const TrigGraphs = () => (
       };
     }}
     explanation={
-      <>
-        <p className="text-sm leading-5 text-muted-foreground">
-          Amplitude is the height from the middle to a peak. Frequency B sets how
-          many cycles fit in a full turn, so the period is 360 divided by B. The
-          phase shift C moves the whole wave sideways.
-        </p>
-        <p className="text-sm leading-5 text-muted-foreground">
-          Sound, light and alternating current are waves. Amplitude sets volume
-          or brightness, frequency sets pitch or colour, and phase lines up two
-          signals.
-        </p>
-      </>
+      <LessonExplanation
+        intro="Amplitude A is the height from the middle line to a peak. The frequency B sets how many cycles fit in 360 degrees, so the period is 360 divided by B."
+        example={
+          <>
+            <p>
+              Take A = 2, B = 2 and C = 30. The wave is y = 2 sin(2(x - 30)
+              degrees) and its period is 180 degrees.
+            </p>
+            <p>
+              At x = 30 the wave is at 0. At x = 75 it reaches its maximum of 2,
+              because 2 times (75 - 30) is 90 degrees and sin 90 is 1.
+            </p>
+          </>
+        }
+        formula="y = A \sin\left(B(x - C)^\circ\right) \qquad P = \frac{360^\circ}{B}"
+        tryThis={[
+          "Set A to 3. The wave peaks at 3 and troughs at -3 while the green dashed limits spread to match.",
+          "Set B to 4. The period drops to 90 degrees, so eight full cycles fit across the 720 degree view.",
+          "Set C to 90. The wave shifts right by a quarter turn and the purple marker moves to x = 90.",
+        ]}
+      />
     }
   />
 );

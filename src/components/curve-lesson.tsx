@@ -2,6 +2,7 @@ import { useMemo, useState, type ReactNode } from "react";
 
 import { LessonPage } from "./lesson-page.tsx";
 import { PlotCard, type PlotScale } from "./plot.tsx";
+import { ResetButton } from "./reset-button.tsx";
 import { ValueControl } from "./value-control.tsx";
 import { DIAGRAM_COLORS } from "../lib/colors.ts";
 import type { Level, Strand } from "../lib/curriculum.ts";
@@ -14,6 +15,7 @@ export type CurveParam = {
   step: number;
   initial: number;
   decimals?: number;
+  unit?: string;
 };
 
 export type CurveSpec = {
@@ -59,6 +61,8 @@ export type CurveScene = {
   yMax?: number;
   xStep?: number;
   yStep?: number;
+  xLabel?: string;
+  yLabel?: string;
   curves?: CurveSpec[];
   shades?: ShadeSpec[];
   markers?: MarkerSpec[];
@@ -149,8 +153,16 @@ export const CurveLesson = ({
     return { yMin, yMax };
   }, [scene]);
 
-  const setValue = (key: string, next: number) =>
-    setValues((current) => ({ ...current, [key]: next }));
+  const setValue = (key: string, next: number) => {
+    const param = params.find((entry) => entry.key === key);
+    const bounded = param
+      ? Math.min(param.max, Math.max(param.min, next))
+      : next;
+    setValues((current) => ({ ...current, [key]: bounded }));
+  };
+
+  const reset = () =>
+    setValues(Object.fromEntries(params.map((param) => [param.key, param.initial])));
 
   return (
     <LessonPage
@@ -168,6 +180,8 @@ export const CurveLesson = ({
           yMax={scene.yMax ?? range.yMax}
           xStep={scene.xStep}
           yStep={scene.yStep}
+          xLabel={scene.xLabel}
+          yLabel={scene.yLabel}
           label={scene.plotLabel}
         >
           {(scale) => {
@@ -290,9 +304,11 @@ export const CurveLesson = ({
               max={param.max}
               step={param.step}
               decimals={param.decimals}
+              unit={param.unit}
               onChange={(next) => setValue(param.key, next)}
             />
           ))}
+          <ResetButton onClick={reset} />
         </>
       }
       explanation={explanation}

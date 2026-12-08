@@ -1,3 +1,4 @@
+@import "katex/dist/katex.min.css";
 @import "@ui-sdk/core/layer.css";
 @import "@fontsource/ibm-plex-sans/300.css";
 @import "@fontsource/ibm-plex-sans/400.css";

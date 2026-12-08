@@ -1,4 +1,5 @@
 import { CurveLesson } from "../../components/curve-lesson.tsx";
+import { LessonExplanation } from "../../components/math.tsx";
 import { DIAGRAM_COLORS } from "../../lib/colors.ts";
 import { formatNumber } from "../../lib/geometry.ts";
 
@@ -11,7 +12,15 @@ export const ArithmeticSequences = () => (
     params={[
       { key: "a", label: "First term a", min: -10, max: 10, step: 0.1, initial: 2 },
       { key: "d", label: "Difference d", min: -5, max: 5, step: 0.1, initial: 3 },
-      { key: "n", label: "Number of terms n", min: 1, max: 20, step: 1, initial: 8, decimals: 0 },
+      {
+        key: "n",
+        label: "Number of terms n",
+        min: 1,
+        max: 20,
+        step: 1,
+        initial: 8,
+        decimals: 0,
+      },
     ]}
     build={({ a, d, n }) => {
       const count = Math.round(n);
@@ -25,6 +34,8 @@ export const ArithmeticSequences = () => (
         yMax: Math.max(0, ...terms) + 2,
         xStep: 1,
         yStep: 5,
+        xLabel: "Term number n",
+        yLabel: "Term value",
         extra: ({ toX, toY }) => (
           <>
             {terms.map((term, index) => (
@@ -68,17 +79,27 @@ export const ArithmeticSequences = () => (
       };
     }}
     explanation={
-      <>
-        <p className="text-sm leading-5 text-muted-foreground">
-          An arithmetic sequence has a constant difference. Depositing the same
-          amount each month and stacking evenly spaced rows both follow this
-          pattern.
-        </p>
-        <p className="text-sm leading-5 text-muted-foreground">
-          The sum formula pairs the first and last term. Every pair adds to the
-          same total, which turns a long addition into one multiplication.
-        </p>
-      </>
+      <LessonExplanation
+        intro="An arithmetic sequence adds the same difference d at every step. The dots rise in a straight line, and pairing the first and last term turns a long addition into one multiplication."
+        example={
+          <>
+            <p>
+              Start at 2 with a difference of 3. The first four terms are 2, 5,
+              8 and 11.
+            </p>
+            <p>
+              The 8th term is 2 + 7 x 3 = 23. The sum of the first 8 terms is
+              8 / 2 x (2 + 23) = 100.
+            </p>
+          </>
+        }
+        formula="a_n = a + (n - 1)d \qquad S_n = \frac{n}{2}\left(2a + (n - 1)d\right)"
+        tryThis={[
+          "Set the difference to 0. Every term equals the first term, so the dots form a flat line and the sum is n times a.",
+          "Set the number of terms to 20 with a difference of 3. The stems stay evenly spaced and the last term grows to 59.",
+          "Set the difference to -2. The terms fall and the sum turns negative once the negative terms outweigh the first term.",
+        ]}
+      />
     }
   />
 );

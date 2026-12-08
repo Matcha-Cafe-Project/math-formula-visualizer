@@ -1,4 +1,5 @@
 import { CurveLesson } from "../../components/curve-lesson.tsx";
+import { LessonExplanation } from "../../components/math.tsx";
 import { DIAGRAM_COLORS } from "../../lib/colors.ts";
 import { formatNumber } from "../../lib/geometry.ts";
 
@@ -16,7 +17,7 @@ export const DeterminantsInverses = () => (
     ]}
     build={({ a, b, c, d }) => {
       const determinant = a * d - b * c;
-      const invertible = Math.abs(determinant) > 0.05;
+      const invertible = Math.abs(determinant) > 1e-9;
       const image = [
         { x: 0, y: 0 },
         { x: a, y: c },
@@ -24,12 +25,14 @@ export const DeterminantsInverses = () => (
         { x: b, y: d },
       ];
       return {
-        xMin: -4,
-        xMax: 4,
-        yMin: -4,
-        yMax: 4,
+        xMin: -5,
+        xMax: 5,
+        yMin: -5,
+        yMax: 5,
         xStep: 1,
         yStep: 1,
+        xLabel: "x",
+        yLabel: "y",
         extra: ({ toX, toY }) => (
           <>
             <polygon
@@ -71,25 +74,39 @@ export const DeterminantsInverses = () => (
             <p className="break-words">
               {invertible
                 ? `Area is scaled by ${formatNumber(Math.abs(determinant), 2)}.`
-                : "The determinant is near zero, so the matrix squashes the plane and has no inverse."}
+                : "The determinant is zero, so the matrix has no inverse."}
             </p>
           </>
         ),
-        warning: invertible ? null : "The determinant is near zero, so the inverse does not exist.",
+        warning: invertible
+          ? null
+          : "The determinant is zero, so the matrix squashes the plane onto a line and has no inverse.",
       };
     }}
     explanation={
-      <>
-        <p className="text-sm leading-5 text-muted-foreground">
-          A determinant of 2 doubles every area. A determinant of zero crushes
-          the plane onto a line, so two different inputs can land on the same
-          output and no inverse can separate them.
-        </p>
-        <p className="text-sm leading-5 text-muted-foreground">
-          Inverses undo a transformation and solve matrix equations. They are
-          used to decode images, fit models and control robots.
-        </p>
-      </>
+      <LessonExplanation
+        intro="The determinant of a 2 by 2 matrix measures how much the matrix scales area. When the determinant is not zero, the matrix also has an inverse."
+        example={
+          <>
+            <p>
+              Take the matrix with a = 1, b = 0.5, c = 0 and d = 1. The
+              determinant is 1 x 1 - 0.5 x 0 = 1, so the inverse exists and is
+              [1, -0.5; 0, 1].
+            </p>
+            <p>
+              Now set d = 0 and keep a = 1, b = 0.5, c = 0. The determinant
+              becomes 0, the image collapses onto a line, and there is no
+              inverse.
+            </p>
+          </>
+        }
+        formula="\det(A) = ad - bc,\qquad A^{-1} = \frac{1}{\det(A)}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}"
+        tryThis={[
+          "Set b = 0 and c = 0 with a = 2 and d = 0.5. The determinant is 1.00, and the inverse swaps the diagonal entries to 0.50 and 2.00.",
+          "Set all four entries to 1. The determinant is 0.00, the image is a line, and every inverse row shows none.",
+          "Set a = 1, b = 0.5, c = 0 and d = 0.5. The determinant is 0.50, so areas halve and the inverse entries are 1.00, -1.00, 0.00 and 2.00.",
+        ]}
+      />
     }
   />
 );

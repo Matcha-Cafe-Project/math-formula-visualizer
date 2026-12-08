@@ -109,6 +109,21 @@ Every control has a slider and a number field with the same range and step. Inpu
 
 Working cards reserve space for status messages that change with the values, so the card height stays the same while a slider moves.
 
+## Explanation and interaction
+
+Every lesson page ends with an Explanation card below the drawing and controls. It has four parts:
+
+- A short intro that says what the visualiser shows and why the idea matters.
+- A worked example with concrete numbers.
+- The main formula, typeset as display maths.
+- Three "Try this" prompts, each naming a value to set and what to look for.
+
+Maths uses KaTeX for inline and display formulas. The KaTeX CSS is imported with the app theme, so Storybook gets it too. A long display formula scrolls sideways inside its own block instead of widening the page.
+
+Every lesson control clamps to its stated minimum and maximum and snaps to its step. Stacked lessons end the Controls card with a Reset all values button that restores the initial values. Plots that accept dragging use pointer input and clamp to the plot bounds. The normal distribution, unit circle, trig identity, sector, vector, matrix and triangle lessons support dragging where it maps directly to a control.
+
+The shared `Plot` measures its container and sets the viewBox to the rendered width. Tick labels and axis titles stay at 12 and 13 screen pixels at desktop and phone widths, and the tick step drops to fewer labels on narrow screens. Plot padding is 64 screen pixels so boundary points and labels are not clipped.
+
 ## Lesson controls
 
 | Lesson | Controls | Range | Step | Input decimals | Result decimals |
@@ -255,3 +270,7 @@ The six original pages keep their behaviour. See the page source and the origina
 ## Storybook
 
 Every component in `src/components` has a story. New components `LessonCard`, `LessonPage`, `LessonPreview`, `Plot`, `StrandFilter` and `Tag` have stories with realistic content. Components that use routing are wrapped in `MemoryRouter`. `npm run build` builds the Storybook into `dist/storybook`.
+
+## Accessibility
+
+The layout starts with a Skip to content link that focuses the main landmark. Headings run from one h1 through h2 sections on each lesson page, so no level is skipped. Plot and card section titles use h2 at the h3 text size. Every formula block is a named region, and long formulas scroll sideways inside it. The topic filter chips sit in a group named Filter lessons by topic. Control accessible names include the unit shown beside the value, and each slider and number field pair uses distinct element ids. Every drawing exposes a text label through role="img" and aria-label, and every lesson offers a slider or number field for values that can also be dragged.

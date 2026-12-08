@@ -1,4 +1,5 @@
 import { CurveLesson } from "../../components/curve-lesson.tsx";
+import { LessonExplanation } from "../../components/math.tsx";
 import { DIAGRAM_COLORS } from "../../lib/colors.ts";
 import { formatNumber } from "../../lib/geometry.ts";
 
@@ -46,11 +47,18 @@ export const Eigenvalues = () => (
       const trace = a + d;
       const determinant = a * d - b * c;
       const discriminant = trace * trace - 4 * determinant;
-      const real = discriminant >= 0;
-      const lambda1 = real ? (trace + Math.sqrt(discriminant)) / 2 : null;
-      const lambda2 = real ? (trace - Math.sqrt(discriminant)) / 2 : null;
+      const real = discriminant >= -1e-9;
+      const root = Math.sqrt(Math.max(0, discriminant));
+      const lambda1 = real ? (trace + root) / 2 : null;
+      const lambda2 = real ? (trace - root) / 2 : null;
+      const realPart = trace / 2;
+      const imaginaryPart = real ? 0 : Math.sqrt(Math.max(0, -discriminant)) / 2;
       const vector1 = lambda1 === null ? null : eigenvector(a, b, c, d, lambda1);
       const vector2 = lambda2 === null ? null : eigenvector(a, b, c, d, lambda2);
+      const eigenvalueSummary =
+        lambda1 === null
+          ? `${formatNumber(realPart, 2)} plus or minus ${formatNumber(imaginaryPart, 2)} i`
+          : `${formatNumber(lambda1, 2)} and ${formatNumber(lambda2 ?? 0, 2)}`;
       return {
         xMin: -4,
         xMax: 4,
@@ -58,6 +66,8 @@ export const Eigenvalues = () => (
         yMax: 4,
         xStep: 1,
         yStep: 1,
+        xLabel: "x",
+        yLabel: "y",
         extra: ({ toX, toY }) => (
           <>
             {vector1 && arrowLine(toX, toY, vector1.x, vector1.y, DIAGRAM_COLORS.a)}
@@ -67,12 +77,24 @@ export const Eigenvalues = () => (
         ),
         plotTitle: "The eigenvector directions",
         caption: "Blue and green arrows show the two eigenvector directions. A point on an arrow is only scaled when the matrix acts on it, not turned.",
-        plotLabel: `A matrix with entries ${formatNumber(a, 1)}, ${formatNumber(b, 1)}, ${formatNumber(c, 1)} and ${formatNumber(d, 1)}. Its eigenvalues are ${lambda1 === null ? "complex" : `${formatNumber(lambda1, 2)} and ${formatNumber(lambda2 ?? 0, 2)}`}.`,
+        plotLabel: `A matrix with entries ${formatNumber(a, 1)}, ${formatNumber(b, 1)}, ${formatNumber(c, 1)} and ${formatNumber(d, 1)}. Its eigenvalues are ${eigenvalueSummary}.`,
         rows: [
           { label: "Trace", value: formatNumber(trace, 2) },
           { label: "Determinant", value: formatNumber(determinant, 2) },
-          { label: "Eigenvalue 1", value: lambda1 === null ? "complex" : formatNumber(lambda1, 2) },
-          { label: "Eigenvalue 2", value: lambda2 === null ? "complex" : formatNumber(lambda2, 2) },
+          {
+            label: "Eigenvalue 1",
+            value:
+              lambda1 === null
+                ? `${formatNumber(realPart, 2)} + ${formatNumber(imaginaryPart, 2)} i`
+                : formatNumber(lambda1, 2),
+          },
+          {
+            label: "Eigenvalue 2",
+            value:
+              lambda2 === null
+                ? `${formatNumber(realPart, 2)} - ${formatNumber(imaginaryPart, 2)} i`
+                : formatNumber(lambda2, 2),
+          },
         ],
         steps: (
           <>
@@ -84,26 +106,40 @@ export const Eigenvalues = () => (
             </p>
             <p className="break-words">
               {real
-                ? `lambda = (${formatNumber(trace, 2)} ± ${formatNumber(Math.sqrt(discriminant), 2)}) / 2`
-                : "The discriminant is negative, so the eigenvalues are complex and the matrix includes a rotation."}
+                ? `lambda = (${formatNumber(trace, 2)} ± ${formatNumber(root, 2)}) / 2`
+                : `The discriminant is negative. The eigenvalues are ${formatNumber(realPart, 2)} ± ${formatNumber(imaginaryPart, 2)} i, so the matrix includes a rotation.`}
             </p>
           </>
         ),
-        warning: real ? null : "The eigenvalues are complex, so there are no real eigenvector directions to draw.",
+        warning: real
+          ? null
+          : "The eigenvalues are complex, so there are no real eigenvector directions to draw.",
       };
     }}
     explanation={
-      <>
-        <p className="text-sm leading-5 text-muted-foreground">
-          Most vectors change direction when a matrix acts on them. An
-          eigenvector keeps its line and only changes length, and the eigenvalue
-          tells you the factor.
-        </p>
-        <p className="text-sm leading-5 text-muted-foreground">
-          Eigenvalues describe vibration modes, population balance and principal
-          axes in data. A negative eigenvalue flips the direction.
-        </p>
-      </>
+      <LessonExplanation
+        intro="An eigenvector is a direction a matrix stretches without turning. Its eigenvalue is the factor by which the vector stretches."
+        example={
+          <>
+            <p>
+              Take a = 2, b = 1, c = 0 and d = 1. The trace is 3 and the
+              determinant is 2, so the eigenvalues solve lambda² - 3 lambda + 2 = 0
+              and equal 2 and 1.
+            </p>
+            <p>
+              For lambda = 2 an eigenvector is (1, 0) because A sends it to
+              (2, 0). For lambda = 1 an eigenvector is (1, -1) because A sends
+              it to (1, -1).
+            </p>
+          </>
+        }
+        formula="A\mathbf{v} = \lambda\mathbf{v},\qquad \lambda^2 - \operatorname{tr}(A)\,\lambda + \det(A) = 0"
+        tryThis={[
+          "Set a = 2, b = 1, c = 0 and d = 1. The eigenvalues are 2.00 and 1.00, and the arrows point along (1, 0) and (1, -1).",
+          "Set a = 1, b = 1, c = -1 and d = 1. The discriminant becomes negative, so the rows switch to complex eigenvalues and no arrows are drawn.",
+          "Set a = 3, b = 0, c = 0 and d = 1. The matrix is diagonal, the eigenvalues are 3.00 and 1.00, and the eigenvectors line up with the x and y axes.",
+        ]}
+      />
     }
   />
 );

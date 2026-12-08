@@ -46,7 +46,7 @@ const measureItemClass =
 
 export const Layout = () => {
   const [open, setOpen] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(topicLinks.length);
+  const [visibleCount, setVisibleCount] = useState(0);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
@@ -96,6 +96,7 @@ export const Layout = () => {
 
     const update = () => {
       const available = Math.floor(nav.getBoundingClientRect().width);
+      const usable = Math.max(0, available - 4);
       const children = Array.from(measure.children) as HTMLElement[];
       if (children.length !== topicLinks.length + 3) return;
       if (available <= 0) return;
@@ -110,11 +111,11 @@ export const Layout = () => {
         galleryWidth + itemWidths.reduce((sum, width) => sum + width, 0);
 
       let next = itemWidths.length;
-      if (total > available) {
+      if (total > usable) {
         let used = galleryWidth + moreWidth;
         next = 0;
         for (const width of itemWidths) {
-          if (used + width > available) break;
+          if (used + width > usable) break;
           used += width;
           next += 1;
         }
@@ -137,6 +138,19 @@ export const Layout = () => {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <a
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          const main = document.getElementById("main");
+          main?.setAttribute("tabindex", "-1");
+          main?.focus();
+          main?.removeAttribute("tabindex");
+        }}
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-4 focus:z-50 focus:bg-background focus:px-4 focus:py-2 focus:text-foreground focus:underline"
+      >
+        Skip to content
+      </a>
       <header className="relative z-40 h-12 border-b border-[#393939] bg-shell">
         <div className="flex h-full items-stretch">
           <NavLink
@@ -262,7 +276,10 @@ export const Layout = () => {
           </div>
         )}
       </header>
-      <main className="mx-auto w-full max-w-[1312px] flex-1 px-4 py-8 md:px-8 md:py-12">
+      <main
+        id="main"
+        className="mx-auto w-full max-w-[1312px] flex-1 px-4 py-8 focus:outline-none md:px-8 md:py-12"
+      >
         <Outlet />
       </main>
     </div>

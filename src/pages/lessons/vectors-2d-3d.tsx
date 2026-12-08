@@ -1,21 +1,44 @@
 import { useState } from "react";
 
 import { LessonPage } from "../../components/lesson-page.tsx";
+import { LessonExplanation } from "../../components/math.tsx";
 import { PlotCard } from "../../components/plot.tsx";
+import { ResetButton } from "../../components/reset-button.tsx";
 import { ValueControl } from "../../components/value-control.tsx";
 import { DIAGRAM_COLORS } from "../../lib/colors.ts";
 import { formatNumber } from "../../lib/geometry.ts";
 
+const INITIAL = { x: 3, y: 4, z: 2 };
+const MIN = -10;
+const MAX = 10;
+const STEP = 0.1;
+
+const clampComponent = (value: number) => {
+  const snapped = Math.round(value / STEP) * STEP;
+  return Number(Math.min(MAX, Math.max(MIN, snapped)).toFixed(1));
+};
+
 export const Vectors2D3D = () => {
-  const [x, setX] = useState(3);
-  const [y, setY] = useState(4);
-  const [z, setZ] = useState(2);
+  const [x, setX] = useState(INITIAL.x);
+  const [y, setY] = useState(INITIAL.y);
+  const [z, setZ] = useState(INITIAL.z);
 
   const magnitude = Math.sqrt(x * x + y * y + z * z);
   const flatLength = Math.hypot(x, y);
-  const angle = (Math.atan2(y, x) * 180) / Math.PI;
-  const angleDefined = flatLength > 0.01;
+  const angleDefined = flatLength > 1e-9;
+  const angle = angleDefined ? (Math.atan2(y, x) * 180) / Math.PI : 0;
   const barX = 9.5;
+
+  const reset = () => {
+    setX(INITIAL.x);
+    setY(INITIAL.y);
+    setZ(INITIAL.z);
+  };
+
+  const handleDrag = (nextX: number, nextY: number) => {
+    setX(clampComponent(nextX));
+    setY(clampComponent(nextY));
+  };
 
   return (
     <LessonPage
@@ -26,30 +49,58 @@ export const Vectors2D3D = () => {
       plot={
         <PlotCard
           title="The vector projected on the xy plane"
-          caption="Blue is the 2D projection (x, y) with a purple endpoint. The purple bar on the right shows the z component."
+          caption="Blue is the 2D projection (x, y) with a purple endpoint. The purple bar on the right shows the z component. Drag the blue arrow tip to change x and y."
           xMin={-11}
           xMax={11}
           yMin={-11}
           yMax={11}
           xStep={2}
           yStep={2}
+          xLabel="x"
+          yLabel="y"
           label={`The vector has components x equals ${formatNumber(x, 1)}, y equals ${formatNumber(y, 1)} and z equals ${formatNumber(z, 1)}. Its length is ${formatNumber(magnitude, 2)} and its 2D direction is ${angleDefined ? `${formatNumber(angle, 2)} degrees` : "undefined"}.`}
+          onDrag={handleDrag}
         >
-          {({ toX, toY }) => {
+          {({ toX, toY, width, height, pad }) => {
             const originX = toX(0);
             const originY = toY(0);
             const endX = toX(x);
             const endY = toY(y);
+            const screenLength = Math.hypot(endX - originX, endY - originY);
             const screenAngle = Math.atan2(endY - originY, endX - originX);
             const arrow =
-              flatLength > 0.01
+              screenLength > 0.01
                 ? {
                     p1: `${endX - 11 * Math.cos(screenAngle - 0.4)},${endY - 11 * Math.sin(screenAngle - 0.4)}`,
                     p2: `${endX - 11 * Math.cos(screenAngle + 0.4)},${endY - 11 * Math.sin(screenAngle + 0.4)}`,
                   }
                 : null;
+            const arrowLabelX = Math.min(
+              width - pad - 10,
+              Math.max(
+                pad + 10,
+                endX +
+                  (screenLength > 0 ? 16 * Math.cos(screenAngle) : 0),
+              ),
+            );
+            const arrowLabelY = Math.min(
+              height - pad - 10,
+              Math.max(
+                pad + 10,
+                endY +
+                  (screenLength > 0 ? 16 * Math.sin(screenAngle) : 0),
+              ),
+            );
             const barTop = toY(0);
             const barBottom = toY(z);
+            const barLabelX = Math.min(
+              width - pad - 10,
+              Math.max(pad + 10, toX(barX) + 12),
+            );
+            const barLabelY = Math.min(
+              height - pad - 10,
+              Math.max(pad + 10, (barTop + barBottom) / 2),
+            );
 
             return (
               <>
@@ -93,6 +144,17 @@ export const Vectors2D3D = () => {
                   r={4.5}
                   fill={DIAGRAM_COLORS.c}
                 />
+                <text
+                  x={arrowLabelX}
+                  y={arrowLabelY}
+                  fill={DIAGRAM_COLORS.a}
+                  fontSize={14}
+                  fontWeight={600}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                >
+                  v
+                </text>
                 <line
                   x1={toX(barX)}
                   y1={barTop}
@@ -108,6 +170,17 @@ export const Vectors2D3D = () => {
                   r={3}
                   fill={DIAGRAM_COLORS.c}
                 />
+                <text
+                  x={barLabelX}
+                  y={barLabelY}
+                  fill={DIAGRAM_COLORS.c}
+                  fontSize={14}
+                  fontWeight={600}
+                  textAnchor="start"
+                  dominantBaseline="middle"
+                >
+                  z
+                </text>
               </>
             );
           }}
@@ -126,6 +199,10 @@ export const Vectors2D3D = () => {
             <dd className="text-right tabular-nums">
               {formatNumber(magnitude, 2)}
             </dd>
+            <dt className="text-muted-foreground">Projection length</dt>
+            <dd className="text-right tabular-nums">
+              {formatNumber(flatLength, 2)}
+            </dd>
             <dt className="text-muted-foreground">2D direction</dt>
             <dd className="text-right tabular-nums">
               {angleDefined ? `${formatNumber(angle, 2)}°` : "undefined"}
@@ -137,6 +214,10 @@ export const Vectors2D3D = () => {
               {formatNumber(z, 1)})²) = {formatNumber(magnitude, 2)}
             </p>
             <p className="break-words">
+              |(x, y)| = sqrt(({formatNumber(x, 1)})² + (
+              {formatNumber(y, 1)})²) = {formatNumber(flatLength, 2)}
+            </p>
+            <p className="break-words">
               θ = atan2({formatNumber(y, 1)}, {formatNumber(x, 1)}) ={" "}
               {angleDefined ? `${formatNumber(angle, 2)}°` : "undefined"}
             </p>
@@ -146,9 +227,10 @@ export const Vectors2D3D = () => {
             </p>
           </div>
           {!angleDefined && (
-            <p className="text-xs leading-5 text-muted-foreground">
+            <p className="text-xs leading-5 text-destructive">
               The 2D direction is undefined because x and y are both zero, so
-              the projection has no length.
+              the projection has no length. The z component still sets the
+              vector length.
             </p>
           )}
         </>
@@ -158,42 +240,54 @@ export const Vectors2D3D = () => {
           <ValueControl
             label="Component x"
             value={x}
-            min={-10}
-            max={10}
-            step={0.1}
-            onChange={setX}
+            min={MIN}
+            max={MAX}
+            step={STEP}
+            onChange={(value) => setX(clampComponent(value))}
           />
           <ValueControl
             label="Component y"
             value={y}
-            min={-10}
-            max={10}
-            step={0.1}
-            onChange={setY}
+            min={MIN}
+            max={MAX}
+            step={STEP}
+            onChange={(value) => setY(clampComponent(value))}
           />
           <ValueControl
             label="Component z"
             value={z}
-            min={-10}
-            max={10}
-            step={0.1}
-            onChange={setZ}
+            min={MIN}
+            max={MAX}
+            step={STEP}
+            onChange={(value) => setZ(clampComponent(value))}
           />
+          <ResetButton onClick={reset} />
         </>
       }
       explanation={
-        <>
-          <p className="text-sm leading-5 text-muted-foreground">
-            A vector stores a size and a direction in one object. Its components
-            split that arrow along the x, y and z axes, and the magnitude reads
-            the length back from them.
-          </p>
-          <p className="text-sm leading-5 text-muted-foreground">
-            Graphics uses vectors to place and move objects, physics uses them
-            for force and velocity, and data uses them to hold several
-            measurements at once.
-          </p>
-        </>
+        <LessonExplanation
+          intro="A vector stores a length and a direction. Its components measure how far it moves along the x, y and z axes."
+          example={
+            <>
+              <p>
+                For v = (3, 4, 2), the length is
+                sqrt(9 + 16 + 4) = sqrt(29), which is about 5.39.
+              </p>
+              <p>
+                The projection on the xy plane runs 3 across and 4 up, so its
+                length is 5 and its direction is atan2(4, 3), which is about
+                53.13 degrees. The z component adds 2 to the total length
+                without changing that 2D direction.
+              </p>
+            </>
+          }
+          formula="|\mathbf v|=\sqrt{x^2+y^2+z^2} \qquad \theta=\operatorname{atan2}(y,x)"
+          tryThis={[
+            "Set x to 6, y to 8 and z to 0. The length reads 10.00 and the 2D direction reads 53.13 degrees.",
+            "Set x to 0 and y to 0 with z at -7. The projection length falls to 0.00, the 2D direction is undefined, and the magnitude is 7.00.",
+            "Set x to -4, y to 4 and z to 2. The magnitude reads 6.00 and the 2D direction reads 135.00 degrees.",
+          ]}
+        />
       }
     />
   );

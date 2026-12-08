@@ -1,12 +1,21 @@
 import { useState } from "react";
 
 import { LessonPage } from "../../components/lesson-page.tsx";
+import { LessonExplanation } from "../../components/math.tsx";
 import { PlotCard } from "../../components/plot.tsx";
+import { ResetButton } from "../../components/reset-button.tsx";
 import { ValueControl } from "../../components/value-control.tsx";
 import { DIAGRAM_COLORS } from "../../lib/colors.ts";
 import { formatNumber } from "../../lib/geometry.ts";
 
 const DEGREES_TO_RADIANS = Math.PI / 180;
+
+const INITIAL_ANGLE = 60;
+const MIN_ANGLE = -360;
+const MAX_ANGLE = 360;
+
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, value));
 
 const quadrantName = (degrees: number) => {
   const normalised = ((degrees % 360) + 360) % 360;
@@ -21,7 +30,7 @@ const quadrantName = (degrees: number) => {
 };
 
 export const UnitCircleRadians = () => {
-  const [angle, setAngle] = useState(60);
+  const [angle, setAngle] = useState(INITIAL_ANGLE);
 
   const radians = angle * DEGREES_TO_RADIANS;
   const cos = Math.cos(radians);
@@ -35,6 +44,17 @@ export const UnitCircleRadians = () => {
       y: Math.sin(t),
     };
   });
+
+  const updateAngle = (next: number) =>
+    setAngle(clamp(Math.round(next), MIN_ANGLE, MAX_ANGLE));
+
+  const reset = () => setAngle(INITIAL_ANGLE);
+
+  const half = radians / 2;
+  const angleLabel = {
+    x: 1.16 * Math.cos(half),
+    y: 1.16 * Math.sin(half),
+  };
 
   return (
     <LessonPage
@@ -52,8 +72,14 @@ export const UnitCircleRadians = () => {
           yMax={1.3}
           xStep={0.5}
           yStep={0.5}
+          xLabel="x (cosine)"
+          yLabel="y (sine)"
           width={400}
           height={400}
+          onDrag={(x, y) => {
+            const degrees = (Math.atan2(y, x) * 180) / Math.PI;
+            updateAngle(degrees);
+          }}
           label={`The unit circle with the point at angle ${formatNumber(angle, 0)} degrees, or ${formatNumber(radians, 2)} radians. Its cosine is ${formatNumber(cos, 2)} and its sine is ${formatNumber(sin, 2)}.`}
         >
           {({ toX, toY }) => (
@@ -105,6 +131,16 @@ export const UnitCircleRadians = () => {
                 strokeWidth={2}
               />
               <circle cx={toX(cos)} cy={toY(sin)} r={5} fill={DIAGRAM_COLORS.c} />
+              <text
+                x={toX(angleLabel.x)}
+                y={toY(angleLabel.y)}
+                textAnchor="middle"
+                fill="#f4f4f4"
+                fontSize={12}
+                fontFamily="var(--ui-font-mono)"
+              >
+                θ = {formatNumber(angle, 0)}°
+              </text>
             </>
           )}
         </PlotCard>
@@ -154,29 +190,42 @@ export const UnitCircleRadians = () => {
         </>
       }
       controls={
-        <ValueControl
-          label="Angle theta"
-          value={angle}
-          min={-360}
-          max={360}
-          step={1}
-          onChange={setAngle}
-          decimals={0}
-        />
+        <>
+          <ValueControl
+            label="Angle theta"
+            value={angle}
+            min={MIN_ANGLE}
+            max={MAX_ANGLE}
+            step={1}
+            onChange={updateAngle}
+            decimals={0}
+            unit="degrees"
+          />
+          <ResetButton onClick={reset} />
+        </>
       }
       explanation={
-        <>
-          <p className="text-sm leading-5 text-muted-foreground">
-            The unit circle has radius one. A point on it is found by walking
-            cosine along the x axis and sine up the y axis. A full turn is 2 pi
-            radians, so one radian is about 57 degrees.
-          </p>
-          <p className="text-sm leading-5 text-muted-foreground">
-            Radians make arc length and rotational speed simple. Angles from the
-            unit circle also drive alternating current, sound waves and computer
-            graphics.
-          </p>
-        </>
+        <LessonExplanation
+          intro="A point on the unit circle has x equal to the cosine and y equal to the sine of its angle. Radians measure the angle by the length of arc it cuts on the circle."
+          example={
+            <>
+              <p>
+                Take an angle of 60 degrees, which is pi / 3 or about 1.047
+                radians. The point is at cosine 0.500 and sine 0.866.
+              </p>
+              <p>
+                At 90 degrees cosine is 0 and sine is 1, so tangent is undefined.
+                At 180 degrees cosine is -1 and sine is 0.
+              </p>
+            </>
+          }
+          formula="\cos\theta = x \qquad \sin\theta = y \qquad x^{2} + y^{2} = 1"
+          tryThis={[
+            "Set the angle to 90 degrees. The point sits at (0, 1), the cosine line shrinks to zero and the tangent readout says undefined.",
+            "Set the angle to 180 degrees. The point lands on the negative x axis with cosine -1, sine 0 and the matching position label.",
+            "Set the angle to -90 degrees. The point sits at (0, -1) on the negative y axis, and the position label names that axis.",
+          ]}
+        />
       }
     />
   );

@@ -1,4 +1,5 @@
 import { CurveLesson } from "../../components/curve-lesson.tsx";
+import { LessonExplanation } from "../../components/math.tsx";
 import { DIAGRAM_COLORS } from "../../lib/colors.ts";
 import { formatNumber } from "../../lib/geometry.ts";
 
@@ -21,10 +22,14 @@ export const QuadraticFormula = () => (
       const root2 = real ? (-b - Math.sqrt(discriminant)) / (2 * a) : null;
       const vertexX = flat ? 0 : -b / (2 * a);
       const vertexY = flat ? c : a * vertexX ** 2 + b * vertexX + c;
+      const rootText = (root: number | null) =>
+        flat ? "not a quadratic" : root === null ? "no real root" : formatNumber(root, 2);
       return {
         xMin: -10,
         xMax: 10,
         xStep: 2,
+        xLabel: "x",
+        yLabel: "y",
         curves: [{ fn: (x) => a * x * x + b * x + c, color: DIAGRAM_COLORS.a }],
         markers: [
           { x: vertexX, y: vertexY },
@@ -36,8 +41,8 @@ export const QuadraticFormula = () => (
         plotLabel: `The parabola with coefficients ${formatNumber(a, 1)}, ${formatNumber(b, 1)} and ${formatNumber(c, 1)}. The discriminant is ${formatNumber(discriminant, 2)}.`,
         rows: [
           { label: "Discriminant", value: formatNumber(discriminant, 2) },
-          { label: "Root 1", value: root1 === null ? "no real root" : formatNumber(root1, 2) },
-          { label: "Root 2", value: root2 === null ? "no real root" : formatNumber(root2, 2) },
+          { label: "Root 1", value: rootText(root1) },
+          { label: "Root 2", value: rootText(root2) },
           { label: "Vertex", value: `(${formatNumber(vertexX, 2)}, ${formatNumber(vertexY, 2)})` },
         ],
         steps: (
@@ -61,17 +66,27 @@ export const QuadraticFormula = () => (
       };
     }}
     explanation={
-      <>
-        <p className="text-sm leading-5 text-muted-foreground">
-          The discriminant tells you how many times a parabola meets the x axis.
-          A positive value gives two roots, zero gives one, and a negative value
-          gives none in the real numbers.
-        </p>
-        <p className="text-sm leading-5 text-muted-foreground">
-          Quadratic models describe thrown objects, curved arches and profit
-          that rises then falls. The roots mark where the quantity reaches zero.
-        </p>
-      </>
+      <LessonExplanation
+        intro="The quadratic formula finds the x values where a x² + b x + c equals zero. The discriminant b² - 4ac shows how many real roots exist."
+        example={
+          <>
+            <p>
+              Take a = 1, b = -2 and c = -3. The discriminant is (-2)² - 4(1)(-3)
+              = 4 + 12 = 16.
+            </p>
+            <p>
+              The roots are (2 ± 4) / 2, so x = 3 and x = -1. The vertex sits at
+              x = 1, where y = -4.
+            </p>
+          </>
+        }
+        formula="x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \qquad \Delta = b^2 - 4ac"
+        tryThis={[
+          "Set c to 4 with a = 1 and b = -2. The discriminant becomes -12, so the parabola misses the x axis and both roots turn complex.",
+          "Set b to -2 and c to 1 with a = 1. The discriminant is 0, so the two roots merge at x = 1.",
+          "Set a to 0 with b = 2 and c = -4. The formula stops applying and the graph becomes the straight line y = 2x - 4.",
+        ]}
+      />
     }
   />
 );

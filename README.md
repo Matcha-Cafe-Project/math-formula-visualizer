@@ -1,6 +1,6 @@
 # Math formula gallery
 
-Interactive maths visualisers for grades 10 to 12 and university years 1 to 4. The home page groups 51 lessons by level and has topic chips for algebra, functions, trigonometry, geometry, calculus, statistics and probability, matrices and vectors, sequences and series, complex numbers, logarithms and exponentials, differential equations, multivariable calculus, linear algebra, and discrete maths. Each card opens a page with sliders, number fields, a live drawing and a working panel. Six original formula pages remain in a section below the curriculum gallery.
+Interactive maths visualisers for grades 10 to 12 and university years 1 to 4. The home page groups 51 lessons by level and has topic chips for algebra, functions, trigonometry, geometry, calculus, statistics and probability, matrices and vectors, sequences and series, complex numbers, logarithms and exponentials, differential equations, multivariable calculus, linear algebra, and discrete maths. Each card opens a page with sliders, number fields, a live drawing, a working panel and an explanation with a worked example, a typeset formula and prompts to try. Six original formula pages remain in a section below the curriculum gallery.
 
 ```sh
 npm install

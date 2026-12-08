@@ -1,4 +1,5 @@
 import { CurveLesson } from "../../components/curve-lesson.tsx";
+import { LessonExplanation } from "../../components/math.tsx";
 import { DIAGRAM_COLORS } from "../../lib/colors.ts";
 import { formatNumber } from "../../lib/geometry.ts";
 
@@ -36,7 +37,7 @@ export const GradientDirectional = () => (
       { key: "b", label: "y² weight b", min: 0.1, max: 2, step: 0.1, initial: 1 },
       { key: "x0", label: "Point x", min: -3, max: 3, step: 0.1, initial: 1 },
       { key: "y0", label: "Point y", min: -3, max: 3, step: 0.1, initial: 1 },
-      { key: "theta", label: "Direction theta", min: 0, max: 360, step: 5, initial: 45, decimals: 0 },
+      { key: "theta", label: "Direction theta", min: 0, max: 360, step: 5, initial: 45, decimals: 0, unit: "degrees" },
     ]}
     build={({ a, b, x0, y0, theta }) => {
       const gradientX = 2 * a * x0;
@@ -46,7 +47,8 @@ export const GradientDirectional = () => (
       const dirY = Math.sin(radians);
       const directional = gradientX * dirX + gradientY * dirY;
       const maxSlope = Math.hypot(gradientX, gradientY);
-      const levels = [1, 2, 4];
+      const levelMax = Math.min(a, b) * 16;
+      const levels = [0.25, 0.5, 0.75].map((fraction) => levelMax * fraction);
       return {
         xMin: -5,
         xMax: 5,
@@ -54,6 +56,8 @@ export const GradientDirectional = () => (
         yMax: 5,
         xStep: 1,
         yStep: 1,
+        xLabel: "x (units)",
+        yLabel: "y (units)",
         extra: ({ toX, toY }) => (
           <>
             {levels.map((level) => (
@@ -80,7 +84,7 @@ export const GradientDirectional = () => (
         rows: [
           { label: "Gradient x", value: formatNumber(gradientX, 2) },
           { label: "Gradient y", value: formatNumber(gradientY, 2) },
-          { label: "Steepest slope", value: formatNumber(maxSlope, 2) },
+          { label: "Gradient magnitude", value: formatNumber(maxSlope, 2) },
           { label: "Direction theta", value: `${formatNumber(theta, 0)} degrees` },
           { label: "Directional slope", value: formatNumber(directional, 2) },
         ],
@@ -103,17 +107,28 @@ export const GradientDirectional = () => (
       };
     }}
     explanation={
-      <>
-        <p className="text-sm leading-5 text-muted-foreground">
-          The gradient collects the two partial derivatives into one arrow. Its
-          length is the steepest possible slope, and its direction points
-          uphill.
-        </p>
-        <p className="text-sm leading-5 text-muted-foreground">
-          Projecting the gradient onto a direction gives the slope along that
-          direction. Optimisers follow the negative gradient to find a minimum.
-        </p>
-      </>
+      <LessonExplanation
+        intro="The gradient stacks the two partial derivatives into one arrow that points uphill. Its length is the steepest slope at that point."
+        example={
+          <>
+            <p>
+              At a = 1, b = 1 and the point (1, 1), the gradient is (2, 2)
+              with length about 2.83. That is the steepest slope available.
+            </p>
+            <p>
+              In the direction 45 degrees the unit vector is (0.71, 0.71), so
+              the directional derivative is 2.83. Turn to 90 degrees and it
+              drops to 2, the y component alone.
+            </p>
+          </>
+        }
+        formula="D_{\mathbf u} f = \nabla f \cdot \mathbf u \qquad \nabla f = (2ax, 2by)"
+        tryThis={[
+          "Set theta to 0 degrees with point (1, 1). The directional slope equals the gradient x value, 2.",
+          "Set theta to 45 degrees. The direction matches the gradient, so the directional slope reaches the steepest value 2.83.",
+          "Set theta to 135 degrees. The direction is perpendicular to the gradient, so the directional slope falls to 0 while the gradient magnitude stays 2.83.",
+        ]}
+      />
     }
   />
 );

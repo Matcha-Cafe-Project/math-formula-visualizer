@@ -1,4 +1,5 @@
 import { CurveLesson } from "../../components/curve-lesson.tsx";
+import { LessonExplanation } from "../../components/math.tsx";
 import { DIAGRAM_COLORS } from "../../lib/colors.ts";
 import { formatNumber } from "../../lib/geometry.ts";
 
@@ -19,21 +20,30 @@ export const IndexLaws = () => (
       const product = b ** (m + n);
       const quotient = b ** (m - n);
       const power = b ** (m * n);
+      const xMax = Math.max(6, m + n + 1);
+      const curveMax = b ** xMax;
+      const markerMax = Math.max(powerM, powerN, product);
+      const cap = Math.min(Math.max(curveMax, markerMax, 10), 5000);
       return {
         xMin: -1,
-        xMax: 6,
+        xMax,
+        yMin: -1,
+        yMax: cap * 1.1,
         xStep: 1,
+        xLabel: "Exponent x",
+        yLabel: "Value b^x",
         curves: [
           { fn: (x) => b ** x, color: DIAGRAM_COLORS.a },
-          { fn: () => powerM, color: DIAGRAM_COLORS.b, dashed: true, from: -1, to: 6 },
+          { fn: () => powerM, color: DIAGRAM_COLORS.b, dashed: true, from: -1, to: xMax },
         ],
         markers: [
           { x: m, y: powerM, color: DIAGRAM_COLORS.c },
           { x: n, y: powerN, color: DIAGRAM_COLORS.b },
           { x: m + n, y: product, color: DIAGRAM_COLORS.a },
         ],
-        plotTitle: `The curve y = ${formatNumber(b, 0)} to the x`,
-        caption: "Blue is the exponential curve. Purple marks m, green marks n, and blue marks m + n, where the product sits.",
+        plotTitle: `The curve y = ${formatNumber(b, 0)}^x`,
+        caption:
+          "Blue is the exponential curve y = b^x and the green dashed line sits at height b^m. Purple marks m, green marks n, and blue marks m + n, where the product sits.",
         plotLabel: `The curve y equals ${formatNumber(b, 0)} to the x, with points at exponents ${formatNumber(m, 0)}, ${formatNumber(n, 0)} and ${formatNumber(m + n, 0)}.`,
         rows: [
           { label: `${formatNumber(b, 0)}^m`, value: formatNumber(powerM, 2) },
@@ -41,6 +51,8 @@ export const IndexLaws = () => (
           { label: "Product", value: formatNumber(product, 2) },
           { label: "Quotient", value: formatNumber(quotient, 2) },
           { label: "Power of a power", value: formatNumber(power, 2) },
+          { label: "Exponent m + n", value: formatNumber(m + n, 0) },
+          { label: "Exponent m - n", value: formatNumber(m - n, 0) },
         ],
         steps: (
           <>
@@ -55,20 +67,34 @@ export const IndexLaws = () => (
             </p>
           </>
         ),
+        warning:
+          Math.max(curveMax, markerMax) > cap
+            ? "The largest value is above the top of the chart at this setting. The working rows show the exact value."
+            : undefined,
       };
     }}
     explanation={
-      <>
-        <p className="text-sm leading-5 text-muted-foreground">
-          An exponent counts how many copies of the base are multiplied. Adding
-          exponents joins two groups of copies. Subtracting exponents cancels
-          copies in a division.
-        </p>
-        <p className="text-sm leading-5 text-muted-foreground">
-          Index laws keep large and small numbers compact. Scientific notation,
-          compound interest and computer storage sizes all rely on them.
-        </p>
-      </>
+      <LessonExplanation
+        intro="An exponent counts how many copies of the base you multiply. The index laws come from joining, cancelling or repeating those copies."
+        example={
+          <>
+            <p>
+              With base 2, m = 3 and n = 2, the two powers are 2³ = 8 and
+              2² = 4.
+            </p>
+            <p>
+              Multiplying gives 8 x 4 = 32 = 2⁵, and raising 2³ to the power
+              2 gives 8² = 64 = 2⁶.
+            </p>
+          </>
+        }
+        formula="b^m \times b^n = b^{m+n} \qquad \frac{b^m}{b^n} = b^{m-n} \qquad (b^m)^n = b^{mn}"
+        tryThis={[
+          "Set the base to 3, m to 2 and n to 3. The curve passes through 9 at x = 2 and 27 at x = 3, and the product marker at x = 5 reaches 243.",
+          "Set m to 0 with the base at 2 and n at 2. The purple marker drops to y = 1, and the quotient row becomes 2⁻² = 0.25, the reciprocal of 2².",
+          "Set n to 0 with the base at 2 and m at 4. The power of a power row becomes 2⁰ = 1, while the product row stays at 16.",
+        ]}
+      />
     }
   />
 );

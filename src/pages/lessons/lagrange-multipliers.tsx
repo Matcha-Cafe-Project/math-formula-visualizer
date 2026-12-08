@@ -1,4 +1,5 @@
 import { CurveLesson } from "../../components/curve-lesson.tsx";
+import { LessonExplanation } from "../../components/math.tsx";
 import { DIAGRAM_COLORS } from "../../lib/colors.ts";
 import { formatNumber } from "../../lib/geometry.ts";
 
@@ -29,6 +30,8 @@ export const LagrangeMultipliers = () => (
         yMax: 6,
         xStep: 2,
         yStep: 2,
+        xLabel: "x (units)",
+        yLabel: "y (units)",
         extra: ({ toX, toY }) => (
           <>
             <circle cx={toX(0)} cy={toY(0)} r={toX(r) - toX(0)} fill="none" stroke={DIAGRAM_COLORS.b} strokeWidth={2} />
@@ -84,17 +87,27 @@ export const LagrangeMultipliers = () => (
       };
     }}
     explanation={
-      <>
-        <p className="text-sm leading-5 text-muted-foreground">
-          A Lagrange multiplier turns a constrained problem into an unconstrained
-          one. At the best point the target gradient is a multiple of the
-          constraint gradient, so the level line just touches the constraint.
-        </p>
-        <p className="text-sm leading-5 text-muted-foreground">
-          This finds the cheapest design within a budget, the strongest signal
-          within a power limit, or the closest point on a path.
-        </p>
-      </>
+      <LessonExplanation
+        intro="A Lagrange multiplier finds the best point along a constraint by matching the target gradient to a multiple of the constraint gradient. On a circle the best point points the same way as the target weights."
+        example={
+          <>
+            <p>
+              Maximise f = x + y on the circle x² + y² = 9. The best point is
+              (2.12, 2.12) at radius 3, where f = 4.24 and lambda = 0.236.
+            </p>
+            <p>
+              Change the target to f = 2x + y on the same circle. The best
+              point shifts to (2.68, 1.34) and f rises to 6.71.
+            </p>
+          </>
+        }
+        formula="\nabla f = \lambda \nabla g \qquad (a, b) = \lambda (2x, 2y)"
+        tryThis={[
+          "Set both weights to 1 and the radius to 3. The best point sits at (2.12, 2.12) and the multiplier is 0.236.",
+          "Set the x weight to 0 and keep the y weight at 1. The best point moves to (0, r) at the top of the circle.",
+          "Set both weights to 0. Every point on the circle gives the same value, so the multiplier row reads none.",
+        ]}
+      />
     }
   />
 );

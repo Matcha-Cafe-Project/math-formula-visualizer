@@ -1,4 +1,5 @@
 import { CurveLesson } from "../../components/curve-lesson.tsx";
+import { LessonExplanation } from "../../components/math.tsx";
 import { DIAGRAM_COLORS } from "../../lib/colors.ts";
 import { formatNumber } from "../../lib/geometry.ts";
 
@@ -19,10 +20,21 @@ export const PartialDerivatives = () => (
       const slopeX = 2 * a * x0;
       const slopeY = 2 * b * y0;
       const value = slice(x0);
+      const base = b * y0 * y0;
+      const span = 16 * Math.abs(a);
+      const curveLow = a < 0 ? base - span : base;
+      const curveHigh = a > 0 ? base + span : base;
+      const tangent = Math.abs(slopeX) * 1.2;
+      const yMin = Math.min(curveLow, value - tangent) - 1;
+      const yMax = Math.max(curveHigh, value + tangent) + 1;
       return {
         xMin: -4,
         xMax: 4,
+        yMin,
+        yMax,
         xStep: 1,
+        xLabel: "x (units)",
+        yLabel: "f(x, y) (units)",
         curves: [{ fn: slice, color: DIAGRAM_COLORS.a }],
         segments: [
           {
@@ -58,17 +70,28 @@ export const PartialDerivatives = () => (
       };
     }}
     explanation={
-      <>
-        <p className="text-sm leading-5 text-muted-foreground">
-          A partial derivative treats the other inputs as constants. Slicing the
-          surface along one axis turns it into an ordinary curve, and its slope
-          is the partial derivative.
-        </p>
-        <p className="text-sm leading-5 text-muted-foreground">
-          Partial derivatives describe heat flow, terrain slope and cost changes.
-          Together they form the gradient, which points uphill.
-        </p>
-      </>
+      <LessonExplanation
+        intro="A partial derivative measures how a surface changes along one axis while the other input stays fixed. Slicing the surface turns it into a one-variable curve whose slope is that partial derivative."
+        example={
+          <>
+            <p>
+              Take f(x, y) = x² + 0.5 y² at the point (1, 1). The x slope is 2x
+              = 2 and the y slope is y = 1, so the gradient is (2, 1).
+            </p>
+            <p>
+              Move x by 0.1 with y fixed: f rises by about 0.2, matching the
+              slope of 2. Move y by 0.1 instead: f rises by about 0.1, matching
+              the slope of 1.
+            </p>
+          </>
+        }
+        formula="\frac{\partial f}{\partial x} = 2ax \qquad \frac{\partial f}{\partial y} = 2by"
+        tryThis={[
+          "Set a = 2 and move x from 1 to 2 with y fixed at 1. The ∂f/∂x row doubles from 2 to 4 while ∂f/∂y stays at 1.",
+          "Set b = -2 with y = 1. The surface curves downward along y and the ∂f/∂y row turns negative, while the x slice only shifts.",
+          "Set the point to x = 0 and y = 0. Both slopes read 0 because the point sits at the flat center of the surface.",
+        ]}
+      />
     }
   />
 );

@@ -1,6 +1,10 @@
 import { CurveLesson } from "../../components/curve-lesson.tsx";
+import { LessonExplanation } from "../../components/math.tsx";
 import { DIAGRAM_COLORS } from "../../lib/colors.ts";
 import { formatNumber } from "../../lib/geometry.ts";
+
+const formatComplex = (real: number, imaginary: number, digits = 1) =>
+  `${formatNumber(real, digits)} ${imaginary < 0 ? "-" : "+"} ${formatNumber(Math.abs(imaginary), digits)} i`;
 
 export const ComplexPlane = () => (
   <CurveLesson
@@ -16,12 +20,14 @@ export const ComplexPlane = () => (
       const modulus = Math.hypot(re, im);
       const argument = (Math.atan2(im, re) * 180) / Math.PI;
       return {
-        xMin: -6,
-        xMax: 6,
-        yMin: -6,
-        yMax: 6,
-        xStep: 1,
-        yStep: 1,
+        xMin: -8,
+        xMax: 8,
+        yMin: -8,
+        yMax: 8,
+        xStep: 2,
+        yStep: 2,
+        xLabel: "Real part",
+        yLabel: "Imaginary part",
         extra: ({ toX, toY }) => (
           <>
             <circle
@@ -41,21 +47,19 @@ export const ComplexPlane = () => (
         ),
         plotTitle: "The complex plane",
         caption: "Blue is the arrow to the point, with purple marking the number. Green dashed lines show the real and imaginary parts and the circle of equal distance.",
-        plotLabel: `The complex number ${formatNumber(re, 1)} plus ${formatNumber(im, 1)} i. Its modulus is ${formatNumber(modulus, 2)} and its argument is ${formatNumber(argument, 2)} degrees.`,
+        plotLabel: `For z = ${formatComplex(re, im)}, the modulus is ${formatNumber(modulus, 2)} and the argument is ${formatNumber(argument, 2)} degrees.`,
         rows: [
           { label: "Real part", value: formatNumber(re, 1) },
           { label: "Imaginary part", value: formatNumber(im, 1) },
           { label: "Modulus |z|", value: formatNumber(modulus, 2) },
           { label: "Argument", value: `${formatNumber(argument, 2)} degrees` },
-          { label: "Conjugate", value: `${formatNumber(re, 1)} - ${formatNumber(im, 1)} i` },
+          { label: "Conjugate", value: formatComplex(re, -im) },
         ],
         steps: (
           <>
+            <p className="break-words">z = {formatComplex(re, im)}</p>
             <p className="break-words">
-              z = {formatNumber(re, 1)} + {formatNumber(im, 1)} i
-            </p>
-            <p className="break-words">
-              |z| = sqrt(real² + imaginary²) = {formatNumber(modulus, 2)}
+              |z| = sqrt({formatNumber(re, 1)}² + {formatNumber(im, 1)}²) = {formatNumber(modulus, 2)}
             </p>
             <p className="break-words">
               argument = atan2({formatNumber(im, 1)}, {formatNumber(re, 1)}) = {formatNumber(argument, 2)} degrees
@@ -65,17 +69,27 @@ export const ComplexPlane = () => (
       };
     }}
     explanation={
-      <>
-        <p className="text-sm leading-5 text-muted-foreground">
-          The real part measures along the horizontal axis and the imaginary
-          part along the vertical axis. The modulus is the distance from zero,
-          and the argument is the angle from the positive real axis.
-        </p>
-        <p className="text-sm leading-5 text-muted-foreground">
-          Complex numbers describe alternating current, rotations and waves.
-          Multiplying by a complex number can rotate and scale in one step.
-        </p>
-      </>
+      <LessonExplanation
+        intro="The real part measures along the horizontal axis and the imaginary part along the vertical axis. The modulus is the distance from zero and the argument is the angle from the positive real axis."
+        example={
+          <>
+            <p>
+              Take z = 3 + 4i. The real part is 3 and the imaginary part is 4,
+              so the point sits 3 units right and 4 units up.
+            </p>
+            <p>
+              The modulus is sqrt(9 + 16) = 5. The argument is
+              atan2(4, 3) = 53.13 degrees, in the first quadrant.
+            </p>
+          </>
+        }
+        formula="z = a + bi,\quad |z| = \sqrt{a^2 + b^2},\quad \arg z = \operatorname{atan2}(b, a)"
+        tryThis={[
+          "Set the real part to 0 and the imaginary part to 3. The point moves onto the vertical axis and the argument reads 90.00 degrees.",
+          "Set the real part to -3 and the imaginary part to 3. The point sits in the second quadrant where atan2 returns 135.00 degrees, not 45.00.",
+          "Set both parts to 0. The modulus falls to 0.00 and the circle shrinks to the origin.",
+        ]}
+      />
     }
   />
 );

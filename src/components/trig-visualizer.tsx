@@ -11,7 +11,7 @@ type Props = {
 const WIDTH = 560;
 const HEIGHT = 320;
 const PLOT = { left: 24, right: 344, top: 24, bottom: 296 };
-const CIRCLE = { x: 460, y: 160, r: 96 };
+const CIRCLE = { x: 460, y: 160, r: 88 };
 const Y_MAX = 5.5;
 
 const toX = (degrees: number) =>

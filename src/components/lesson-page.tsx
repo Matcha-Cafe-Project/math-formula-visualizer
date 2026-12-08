@@ -40,20 +40,20 @@ export const LessonPage = ({
 
       <div className="flex flex-col gap-4">
         <Card className="flex flex-col gap-4">
-          <h3>Working</h3>
+          <h2 className="text-xl">Working</h2>
           {working}
         </Card>
 
         <Card className="flex flex-col gap-4">
-          <h3>Controls</h3>
+          <h2 className="text-xl">Controls</h2>
           {controls}
-        </Card>
-
-        <Card className="flex flex-col gap-2">
-          <h3>What it means</h3>
-          {explanation}
         </Card>
       </div>
     </div>
+
+    <Card className="flex flex-col gap-4">
+      <h2>Explanation</h2>
+      {explanation}
+    </Card>
   </div>
 );
